@@ -26,6 +26,8 @@ DND_ADMIN_EMAIL=                # defaults to dndconseils@gmail.com
 NEXT_PUBLIC_SITE_URL=           # canonical URL for SEO/OG
 GOOGLE_SITE_VERIFICATION=       # optional — Google Search Console meta tag token
 BING_SITE_VERIFICATION=         # optional — Bing Webmaster Tools meta tag token
+ANALYTICS_SALT=                 # optional — secret for the daily visitor hash (falls back to the service role key)
+ANALYTICS_TRACK_ALL_HOSTS=      # optional — set to 1 to record visits outside dndconseils.fr (local tests)
 ```
 
 ## Architecture
@@ -43,6 +45,7 @@ BING_SITE_VERIFICATION=         # optional — Bing Webmaster Tools meta tag tok
 | `/[slug]` | Statically generated SEO service pages (slugs defined in `src/lib/seo-pages.ts`) |
 | `/admin` | Cookie-based admin login |
 | `/admin/leads` | CRM view of `contact_requests` Supabase table |
+| `/admin/trafic` | First-party analytics dashboard (`analytics_events` table, SQL functions in `supabase/migrations/`) |
 
 ### Key patterns
 
@@ -53,6 +56,8 @@ BING_SITE_VERIFICATION=         # optional — Bing Webmaster Tools meta tag tok
 - `src/lib/supabase-admin.ts` — service role key, `"server-only"` import guard, used only in API routes and server components
 
 **Contact flow**: `src/services/contact.ts` (client-side fetch helper) → `POST /api/contact` → inserts into `contact_requests` table → fires two Resend emails (admin notification + user confirmation).
+
+**Analytics**: `PageViewTracker` (root layout) sends page views, attention time, scroll depth and conversion events to `POST /api/track` (no cookie, no IP stored, daily rotating visitor hash, production host only). `/admin/trafic` reads the SQL functions `analytics_overview`, `analytics_realtime`, `analytics_recent_visits` (service role only).
 
 **Admin auth**: Cookie `dnd_admin=true` set by `POST /api/admin/login`. Server components at `/admin/leads` check this cookie and redirect if absent.
 
