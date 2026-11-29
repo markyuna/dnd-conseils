@@ -48,63 +48,144 @@ export function parseUserAgent(ua: string) {
   return { device, browser, os };
 }
 
-const SEARCH_ENGINES: Record<string, string> = {
-  google: "Google",
-  bing: "Bing",
-  duckduckgo: "DuckDuckGo",
-  qwant: "Qwant",
-  ecosia: "Ecosia",
-  yahoo: "Yahoo",
-  brave: "Brave",
-};
+// ---------------------------------------------------------------------------
+// Canaux d'acquisition
+// ---------------------------------------------------------------------------
 
-const SOCIALS: Record<string, string> = {
-  instagram: "Instagram",
-  facebook: "Facebook",
-  "fb.com": "Facebook",
-  linkedin: "LinkedIn",
-  "lnkd.in": "LinkedIn",
-  "t.co": "X / Twitter",
-  twitter: "X / Twitter",
-  "x.com": "X / Twitter",
-  youtube: "YouTube",
-  tiktok: "TikTok",
-  pinterest: "Pinterest",
-  whatsapp: "WhatsApp",
-  "l.messenger.com": "Messenger",
-};
+export const CHANNELS = [
+  "Accès direct",
+  "Recherche naturelle",
+  "Recherche payante",
+  "Assistants IA",
+  "Réseaux sociaux",
+  "Email",
+  "Campagnes",
+  "Sites référents",
+] as const;
 
-export function classifySource(
-  referrerHost: string | null,
-  utmSource: string | null,
-  utmMedium: string | null
-): string {
-  const utm = utmSource?.toLowerCase();
-  if (utm) {
-    for (const [key, label] of [
-      ...Object.entries(SEARCH_ENGINES),
-      ...Object.entries(SOCIALS),
-    ]) {
-      if (utm.includes(key)) return label;
+export type Channel = (typeof CHANNELS)[number] | "Interne";
+
+// L'ordre compte : les assistants IA avant les moteurs (gemini.google.com…).
+const AI_ASSISTANTS: [string, string][] = [
+  ["chatgpt", "ChatGPT"],
+  ["openai", "ChatGPT"],
+  ["perplexity", "Perplexity"],
+  ["claude.ai", "Claude"],
+  ["gemini", "Gemini"],
+  ["bard.google.com", "Gemini"],
+  ["copilot", "Copilot"],
+  ["mistral", "Mistral Le Chat"],
+  ["deepseek", "DeepSeek"],
+  ["grok", "Grok"],
+  ["meta.ai", "Meta AI"],
+  ["you.com", "You.com"],
+  ["phind", "Phind"],
+];
+
+const SEARCH_ENGINES: [string, string][] = [
+  ["google", "Google"],
+  ["bing", "Bing"],
+  ["duckduckgo", "DuckDuckGo"],
+  ["qwant", "Qwant"],
+  ["ecosia", "Ecosia"],
+  ["yahoo", "Yahoo"],
+  ["brave", "Brave"],
+  ["yandex", "Yandex"],
+  ["baidu", "Baidu"],
+  ["startpage", "Startpage"],
+  ["lilo", "Lilo"],
+];
+
+const SOCIALS: [string, string][] = [
+  ["instagram", "Instagram"],
+  ["ig", "Instagram"],
+  ["facebook", "Facebook"],
+  ["fb", "Facebook"],
+  ["fb.com", "Facebook"],
+  ["fb.me", "Facebook"],
+  ["linkedin", "LinkedIn"],
+  ["lnkd.in", "LinkedIn"],
+  ["t.co", "X / Twitter"],
+  ["twitter", "X / Twitter"],
+  ["x.com", "X / Twitter"],
+  ["youtube", "YouTube"],
+  ["youtu.be", "YouTube"],
+  ["tiktok", "TikTok"],
+  ["pinterest", "Pinterest"],
+  ["reddit", "Reddit"],
+  ["threads", "Threads"],
+  ["snapchat", "Snapchat"],
+  ["whatsapp", "WhatsApp"],
+  ["messenger", "Messenger"],
+  ["telegram", "Telegram"],
+  ["bsky", "Bluesky"],
+];
+
+const PAID_MEDIUMS = /^(cpc|ppc|paid|paidsearch|paid_search|sea|ads?)$/i;
+const EMAIL_MEDIUMS = /mail|newsletter/i;
+
+// Clé avec un point : domaine exact ou sous-domaine (t.co ne matche pas microsoft.com).
+// Clé sans point : un des libellés du domaine (google -> www.google.fr, com.google.android…).
+function match(value: string, list: [string, string][]): string | null {
+  const v = value.toLowerCase().trim();
+  const labels = v.split(/[.\s/]+/);
+  for (const [key, label] of list) {
+    if (key.includes(".")) {
+      if (v === key || v.endsWith(`.${key}`)) return label;
+    } else if (labels.includes(key)) {
+      return label;
     }
-    if (utmMedium?.toLowerCase().includes("mail")) return "Email";
-    return utmSource!;
   }
-
-  if (!referrerHost) return "Direct";
-  const host = referrerHost.toLowerCase();
-
-  for (const [key, label] of Object.entries(SEARCH_ENGINES)) {
-    if (host.includes(key)) return label;
-  }
-  for (const [key, label] of Object.entries(SOCIALS)) {
-    if (host.includes(key)) return label;
-  }
-  if (host.includes("mail.") || host.includes("outlook") || host.includes("gmail")) {
-    return "Email";
-  }
-  return "Autre site";
+  return null;
 }
+
+export function classifyTraffic(input: {
+  referrerHost: string | null;
+  utmSource: string | null;
+  utmMedium: string | null;
+  internal: boolean;
+}): { channel: Channel; source: string } {
+  const { referrerHost, utmSource, utmMedium, internal } = input;
+
+  if (internal) return { channel: "Interne", source: "Interne" };
+
+  if (utmSource || utmMedium) {
+    const src = utmSource ?? "";
+    const ai = src ? match(src, AI_ASSISTANTS) : null;
+    if (ai) return { channel: "Assistants IA", source: ai };
+
+    if (utmMedium && PAID_MEDIUMS.test(utmMedium)) {
+      return {
+        channel: "Recherche payante",
+        source: (src && match(src, SEARCH_ENGINES)) || src || "Annonces",
+      };
+    }
+    if (utmMedium && EMAIL_MEDIUMS.test(utmMedium)) {
+      return { channel: "Email", source: src || "Email" };
+    }
+    const social = src ? match(src, SOCIALS) : null;
+    if (social) return { channel: "Réseaux sociaux", source: social };
+    const search = src ? match(src, SEARCH_ENGINES) : null;
+    if (search) return { channel: "Recherche naturelle", source: search };
+    if (src) return { channel: "Campagnes", source: src };
+  }
+
+  if (!referrerHost) return { channel: "Accès direct", source: "Direct" };
+
+  const ai = match(referrerHost, AI_ASSISTANTS);
+  if (ai) return { channel: "Assistants IA", source: ai };
+  // Webmails avant les moteurs (mail.google.com n'est pas une recherche Google).
+  if (/(^|\.)(mail|webmail)\.|outlook\.|gmail\./i.test(referrerHost)) {
+    return { channel: "Email", source: "Email" };
+  }
+  const search = match(referrerHost, SEARCH_ENGINES);
+  if (search) return { channel: "Recherche naturelle", source: search };
+  const social = match(referrerHost, SOCIALS);
+  if (social) return { channel: "Réseaux sociaux", source: social };
+  return { channel: "Sites référents", source: referrerHost };
+}
+
+// ---------------------------------------------------------------------------
 
 // Hash quotidien : le sel change chaque jour (Europe/Paris), donc un visiteur
 // n'est pas reconnaissable d'un jour à l'autre et l'IP n'est jamais stockée.
@@ -127,6 +208,17 @@ export function cleanString(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim().slice(0, max);
   return trimmed || null;
+}
+
+export function cleanInt(value: unknown, min: number, max: number): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function cleanUuid(value: unknown): string | null {
+  return typeof value === "string" && UUID_RE.test(value) ? value.toLowerCase() : null;
 }
 
 export function hostFromUrl(value: string | null): string | null {

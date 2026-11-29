@@ -1,291 +1,145 @@
 // src/app/admin/trafic/page.tsx
 
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import AdminNav from "@/components/admin/AdminNav";
+import { EventsCard, FunnelCard } from "@/components/admin/trafic/ConversionCards";
+import DataTable, { type Column } from "@/components/admin/trafic/DataTable";
+import FiltersBar from "@/components/admin/trafic/FiltersBar";
+import Heatmap from "@/components/admin/trafic/Heatmap";
+import KpiGrid from "@/components/admin/trafic/KpiGrid";
+import RealtimePanel from "@/components/admin/trafic/RealtimePanel";
+import RecentVisits from "@/components/admin/trafic/RecentVisits";
+import TabbedCard from "@/components/admin/trafic/TabbedCard";
+import TrendChart from "@/components/admin/trafic/TrendChart";
 import Navbar from "@/components/Navbar";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { CHANNELS } from "@/lib/analytics";
+import {
+  RANGES,
+  countLeads,
+  fetchOverview,
+  fetchRealtime,
+  fetchRecentVisits,
+  parseFilters,
+  periodFor,
+  type DimRow,
+  type Filters,
+  type Overview,
+  type Realtime,
+  type RecentVisit,
+} from "@/lib/analytics-admin";
+import {
+  DEVICE_LABELS,
+  LANGUAGE_LABELS,
+  countryName,
+  duration,
+  flag,
+  nf,
+  pct,
+  placeCountry,
+  placeLabel,
+} from "@/lib/analytics-format";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Row = { label: string; visitors?: number; pageviews?: number; count?: number };
-type FunnelStep = { step: string; label: string; visitors: number };
-type Summary = {
-  pageviews: number;
-  visitors: number;
-  bounce_rate: number;
-  pages_per_visitor: number;
-  live_visitors: number;
-  by_day: { day: string; visitors: number; pageviews: number }[];
-  by_hour: { hour: number; pageviews: number }[];
-  top_pages: Row[];
-  entry_pages: Row[];
-  sources: Row[];
-  referrers: Row[];
-  campaigns: Row[];
-  countries: Row[];
-  cities: Row[];
-  devices: Row[];
-  browsers: Row[];
-  os: Row[];
-  languages: Row[];
-  events: Row[];
-};
-
-const RANGES = [
-  { value: "1", label: "24 h" },
-  { value: "7", label: "7 jours" },
-  { value: "30", label: "30 jours" },
-  { value: "90", label: "90 jours" },
-  { value: "365", label: "12 mois" },
-];
-
-const EVENT_LABELS: Record<string, string> = {
-  lead_submitted: "Demandes envoyées",
-  cta_click: "Clics sur un CTA",
-  phone_click: "Clics téléphone",
-  email_click: "Clics email",
-  quote_started: "Devis démarrés",
-};
-
-const countryNames = new Intl.DisplayNames(["fr"], { type: "region" });
-
-function countryLabel(code: string) {
-  if (code === "??") return "Inconnu";
-  try {
-    return countryNames.of(code) ?? code;
-  } catch {
-    return code;
-  }
+function hrefWith(filters: Filters, patch: Partial<Filters>) {
+  const next = { ...filters, ...patch };
+  const params = new URLSearchParams({ range: next.range });
+  if (next.device) params.set("device", next.device);
+  if (next.country) params.set("country", next.country);
+  if (next.channel) params.set("channel", next.channel);
+  return `/admin/trafic?${params.toString()}`;
 }
 
-function nf(n: number) {
-  return new Intl.NumberFormat("fr-FR").format(n);
-}
-
-function KpiCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="rounded-[1.5rem] bg-white p-5 shadow-sm">
-      <p className="text-[11px] uppercase tracking-[0.18em] text-[#b49a7c]">{label}</p>
-      <p className="mt-2 text-3xl font-semibold text-[#17130f]">{value}</p>
-      {hint && <p className="mt-1 text-xs text-black/50">{hint}</p>}
-    </div>
-  );
-}
-
-function Card({
-  title,
-  children,
-  className = "",
-}: {
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <section className={`rounded-[1.5rem] bg-white p-6 shadow-sm ${className}`}>
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#17130f]">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-function RankList({
-  rows,
-  metric = "visitors",
-  format,
-  empty = "Pas encore de données",
-}: {
-  rows: Row[];
-  metric?: "visitors" | "pageviews" | "count";
-  format?: (label: string) => string;
-  empty?: string;
-}) {
-  if (!rows.length) return <p className="text-sm text-black/40">{empty}</p>;
-  const max = Math.max(...rows.map((r) => r[metric] ?? 0), 1);
-
-  return (
-    <ul className="space-y-2.5">
-      {rows.map((row) => {
-        const value = row[metric] ?? 0;
-        return (
-          <li key={row.label} className="text-sm">
-            <div className="mb-1 flex items-baseline justify-between gap-3">
-              <span className="min-w-0 truncate text-[#303030]">
-                {format ? format(row.label) : row.label}
-              </span>
-              <span className="shrink-0 font-medium tabular-nums text-[#17130f]">
-                {nf(value)}
-              </span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#f6f2ee]">
-              <div
-                className="h-full rounded-full bg-[#b49a7c]"
-                style={{ width: `${Math.max((value / max) * 100, 2)}%` }}
-              />
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function FunnelChart({ steps }: { steps: FunnelStep[] }) {
-  const top = Math.max(steps[0]?.visitors ?? 0, 1);
-
-  return (
-    <ul className="space-y-4">
-      {steps.map((s, i) => {
-        const prev = i > 0 ? steps[i - 1].visitors : null;
-        const fromPrev = prev ? Math.round((s.visitors / prev) * 100) : null;
-        return (
-          <li key={s.step}>
-            <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-              <span className="text-[#303030]">{s.label}</span>
-              <span className="tabular-nums text-[#17130f]">
-                <strong className="font-semibold">{nf(s.visitors)}</strong>
-                {fromPrev !== null && (
-                  <span className="ml-2 text-xs text-black/45">{fromPrev} % de l’étape précédente</span>
-                )}
-              </span>
-            </div>
-            <div className="h-3 overflow-hidden rounded-full bg-[#f6f2ee]">
-              <div
-                className="h-full rounded-full bg-[#17130f]"
-                style={{ width: `${Math.max((s.visitors / top) * 100, s.visitors ? 2 : 0)}%` }}
-              />
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function DailyChart({ data }: { data: Summary["by_day"] }) {
-  const max = Math.max(...data.map((d) => d.pageviews), 1);
-  const dense = data.length > 45;
-
-  return (
-    <div>
-      <div className="flex h-48 items-end gap-[3px]">
-        {data.map((d) => (
-          <div
-            key={d.day}
-            className="group relative flex h-full flex-1 flex-col justify-end"
-            title={`${d.day} — ${d.visitors} visiteur(s), ${d.pageviews} page(s) vue(s)`}
-          >
-            <div
-              className="w-full rounded-t bg-[#b49a7c]/35"
-              style={{ height: `${(d.pageviews / max) * 100}%` }}
-            >
-              <div
-                className="w-full rounded-t bg-[#17130f]"
-                style={{
-                  height: d.pageviews ? `${(d.visitors / d.pageviews) * 100}%` : 0,
-                }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 flex justify-between text-[11px] text-black/45">
-        <span>{data[0] ? new Date(data[0].day).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }) : ""}</span>
-        {!dense && data.length > 2 && <span>{data.length} jours</span>}
-        <span>
-          {data.at(-1)
-            ? new Date(data.at(-1)!.day).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })
-            : ""}
-        </span>
-      </div>
-      <div className="mt-3 flex gap-5 text-xs text-black/60">
-        <span className="flex items-center gap-2">
-          <i className="inline-block h-2.5 w-2.5 rounded-sm bg-[#17130f]" /> Visiteurs
-        </span>
-        <span className="flex items-center gap-2">
-          <i className="inline-block h-2.5 w-2.5 rounded-sm bg-[#b49a7c]/35" /> Pages vues
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function HourChart({ data }: { data: Summary["by_hour"] }) {
-  const byHour = new Map(data.map((d) => [d.hour, d.pageviews]));
-  const hours = Array.from({ length: 24 }, (_, h) => ({ h, n: byHour.get(h) ?? 0 }));
-  const max = Math.max(...hours.map((x) => x.n), 1);
-
-  return (
-    <div>
-      <div className="flex h-28 items-end gap-[3px]">
-        {hours.map(({ h, n }) => (
-          <div
-            key={h}
-            className="flex-1 rounded-t bg-[#17130f]/80"
-            style={{ height: `${Math.max((n / max) * 100, n ? 4 : 1)}%` }}
-            title={`${h}h — ${n} page(s) vue(s)`}
-          />
-        ))}
-      </div>
-      <div className="mt-2 flex justify-between text-[11px] text-black/45">
-        <span>0h</span>
-        <span>6h</span>
-        <span>12h</span>
-        <span>18h</span>
-        <span>23h</span>
-      </div>
-    </div>
-  );
+function share(n: number, total: number) {
+  return total ? pct((n / total) * 100) : "—";
 }
 
 export default async function AdminTraficPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   if (!(await isAdminAuthenticated())) {
     redirect("/admin");
   }
 
-  const { range: rangeParam } = await searchParams;
-  const range = RANGES.some((r) => r.value === rangeParam) ? rangeParam! : "30";
-  const days = Number(range);
+  const filters = parseFilters(await searchParams);
+  const { cfg, from, to, prevFrom } = periodFor(filters);
 
-  const to = new Date();
-  const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
-
-  const [summaryRes, leadsRes, funnelRes] = await Promise.all([
-    supabaseAdmin.rpc("analytics_summary", {
-      p_from: from.toISOString(),
-      p_to: to.toISOString(),
-    }),
-    supabaseAdmin
-      .from("contact_requests")
-      .select("id", { count: "exact", head: true })
-      .gte("created_at", from.toISOString()),
-    supabaseAdmin.rpc("analytics_funnel", {
-      p_from: from.toISOString(),
-      p_to: to.toISOString(),
-    }),
+  const [curRes, prevRes, leads, realtimeRes, recentRes] = await Promise.all([
+    fetchOverview(filters, from, to, cfg.bucket),
+    fetchOverview(filters, prevFrom, from, cfg.bucket),
+    countLeads(from, to),
+    fetchRealtime(),
+    fetchRecentVisits(25),
   ]);
 
-  const summary = summaryRes.data as Summary | null;
-  const leads = leadsRes.count ?? 0;
-  const funnel = (funnelRes.data as FunnelStep[] | null) ?? null;
+  const cur = curRes.data as Overview | null;
+  const prev = prevRes.data as Overview | null;
+  const realtime = (realtimeRes.data as Realtime | null) ?? null;
+  const recent = (recentRes.data as RecentVisit[] | null) ?? [];
+  const now = to.getTime();
+
+  const visitorsTotal = cur?.kpis.visitors ?? 0;
+
+  // Colonnes réutilisées par les tableaux.
+  const acquisitionCols: Column<DimRow>[] = [
+    { key: "visitors", label: "Visiteurs", render: (r) => nf(r.visitors), strong: true },
+    { key: "bounce", label: "Rebond", render: (r) => pct(r.bounce) },
+    { key: "leads", label: "Demandes", render: (r) => (r.leads ? nf(r.leads) : "—") },
+  ];
+  const shareCols: Column<DimRow>[] = [
+    { key: "visitors", label: "Visiteurs", render: (r) => nf(r.visitors), strong: true },
+    { key: "share", label: "Part", render: (r) => share(r.visitors, visitorsTotal) },
+  ];
+  const geoCols: Column<DimRow>[] = [
+    ...shareCols,
+    { key: "leads", label: "Demandes", render: (r) => (r.leads ? nf(r.leads) : "—") },
+  ];
+
+  const dimTable = (
+    rows: DimRow[] | undefined,
+    header: string,
+    cols: Column<DimRow>[],
+    opts: { label?: (r: DimRow) => React.ReactNode; href?: (r: DimRow) => string | null; empty?: string } = {}
+  ) => (
+    <DataTable
+      rows={rows ?? []}
+      header={header}
+      columns={cols}
+      barValue={(r) => r.visitors}
+      label={opts.label ?? ((r) => r.label)}
+      href={opts.href}
+      empty={opts.empty}
+    />
+  );
+
+  const prevSeries = prev?.series ?? [];
+  const chartFor = (key: "visitors" | "visits" | "pageviews", unit: string) => (
+    <TrendChart
+      bucket={cfg.bucket}
+      unit={unit}
+      current={(cur?.series ?? []).map((p) => ({ t: p.t, value: p[key] }))}
+      previous={prevSeries.map((p) => ({ t: p.t, value: p[key] }))}
+    />
+  );
+
+  const activeFilters = [
+    filters.channel && `canal « ${filters.channel} »`,
+    filters.country && `pays « ${countryName(filters.country)} »`,
+    filters.device && `appareil « ${DEVICE_LABELS[filters.device] ?? filters.device} »`,
+  ].filter(Boolean);
 
   return (
     <>
       <Navbar variant="minimal" />
 
-      <main className="min-h-screen bg-[#f6f2ee] px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <header className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <main className="min-h-screen bg-[#f6f2ee] px-4 py-24 sm:px-6">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="mb-2 text-sm uppercase tracking-[0.3em] text-[#b49a7c]">Admin</p>
               <h1 className="text-4xl font-semibold text-[#17130f]">Trafic du site</h1>
@@ -296,124 +150,259 @@ export default async function AdminTraficPage({
             <AdminNav active="trafic" />
           </header>
 
-          <div className="mb-8 flex flex-wrap gap-2">
-            {RANGES.map((r) => (
-              <Link
-                key={r.value}
-                href={`/admin/trafic?range=${r.value}`}
-                className={`rounded-full px-4 py-2 text-sm transition ${
-                  r.value === range
-                    ? "bg-[#17130f] text-white"
-                    : "bg-white text-[#17130f] hover:bg-[#17130f]/5"
-                }`}
-              >
-                {r.label}
-              </Link>
-            ))}
-          </div>
+          <FiltersBar
+            current={filters}
+            ranges={RANGES.map((r) => ({ value: r.value, label: r.label }))}
+            channels={CHANNELS.map((c) => ({ value: c, label: c }))}
+            devices={(cur?.options.devices ?? ["mobile", "ordinateur", "tablette"]).map((d) => ({
+              value: d,
+              label: DEVICE_LABELS[d] ?? d,
+            }))}
+            countries={(cur?.options.countries ?? []).map((c) => ({
+              value: c,
+              label: `${flag(c)} ${countryName(c)}`,
+            }))}
+          />
 
-          {summaryRes.error || !summary ? (
+          {activeFilters.length > 0 && (
+            <p className="text-sm text-[#6f5b43]">Filtré sur {activeFilters.join(", ")}.</p>
+          )}
+
+          <RealtimePanel initial={realtime} />
+
+          {curRes.error || !cur ? (
             <div className="rounded-[1.5rem] bg-white p-8 text-sm text-[#303030] shadow-sm">
               <p className="mb-2 font-semibold text-[#17130f]">
-                Les statistiques ne sont pas encore disponibles.
+                Les statistiques détaillées ne sont pas encore disponibles.
               </p>
               <p>
-                Exécutez la migration <code>supabase/migrations/20261122_analytics.sql</code>{" "}
-                dans le SQL Editor de Supabase, puis rechargez cette page.
+                Exécutez la migration <code>supabase/migrations/20261129_analytics_v2.sql</code> dans le SQL
+                Editor de Supabase, puis rechargez cette page.
               </p>
-              {summaryRes.error && (
-                <p className="mt-3 text-xs text-black/40">{summaryRes.error.message}</p>
-              )}
+              {curRes.error && <p className="mt-3 text-xs text-black/40">{curRes.error.message}</p>}
             </div>
           ) : (
-            <div className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-                <KpiCard label="Visiteurs" value={nf(summary.visitors)} hint="Uniques par jour, cumulés" />
-                <KpiCard label="Pages vues" value={nf(summary.pageviews)} />
-                <KpiCard label="Pages / visiteur" value={String(summary.pages_per_visitor)} />
-                <KpiCard label="Taux de rebond" value={`${summary.bounce_rate} %`} hint="1 seule page vue" />
-                <KpiCard
-                  label="Demandes reçues"
-                  value={nf(leads)}
-                  hint={
-                    summary.visitors
-                      ? `${((leads / summary.visitors) * 100).toFixed(1)} % des visiteurs`
-                      : undefined
-                  }
+            <>
+              <KpiGrid
+                kpis={[
+                  { label: "Visiteurs uniques", value: nf(cur.kpis.visitors), current: cur.kpis.visitors, previous: prev?.kpis.visitors ?? 0 },
+                  { label: "Visites", value: nf(cur.kpis.visits), current: cur.kpis.visits, previous: prev?.kpis.visits ?? 0 },
+                  { label: "Pages vues", value: nf(cur.kpis.pageviews), current: cur.kpis.pageviews, previous: prev?.kpis.pageviews ?? 0 },
+                  {
+                    label: "Pages / visite",
+                    value: cur.kpis.pages_per_visit.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                    current: cur.kpis.pages_per_visit,
+                    previous: prev?.kpis.pages_per_visit ?? 0,
+                  },
+                  { label: "Durée moyenne", value: duration(cur.kpis.avg_duration), current: cur.kpis.avg_duration, previous: prev?.kpis.avg_duration ?? 0 },
+                  {
+                    label: "Taux de rebond",
+                    value: pct(cur.kpis.bounce_rate),
+                    current: cur.kpis.bounce_rate,
+                    previous: prev?.kpis.bounce_rate ?? 0,
+                    mode: "points",
+                    inverse: true,
+                  },
+                  {
+                    label: "Demandes envoyées",
+                    value: nf(cur.kpis.lead_visits),
+                    current: cur.kpis.lead_visits,
+                    previous: prev?.kpis.lead_visits ?? 0,
+                    hint: activeFilters.length ? undefined : `${nf(leads)} dans le CRM`,
+                  },
+                  {
+                    label: "Taux de conversion",
+                    value: pct(cur.kpis.conversion_rate, 1),
+                    current: cur.kpis.conversion_rate,
+                    previous: prev?.kpis.conversion_rate ?? 0,
+                    mode: "points",
+                  },
+                ]}
+              />
+
+              <TabbedCard
+                title="Évolution"
+                subtitle={`${cfg.label} · comparé à la période précédente`}
+                tabs={[
+                  { key: "visitors", label: "Visiteurs", content: chartFor("visitors", "visiteurs") },
+                  { key: "visits", label: "Visites", content: chartFor("visits", "visites") },
+                  { key: "pageviews", label: "Pages vues", content: chartFor("pageviews", "pages vues") },
+                ]}
+              />
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <Heatmap data={cur.heatmap} />
+                <FunnelCard steps={cur.funnel} />
+              </div>
+
+              <TabbedCard
+                title="Pages"
+                subtitle="Contenus consultés"
+                footer="Temps moyen = attention réelle (onglet visible). Lecture = profondeur de défilement moyenne. Taux de sortie = part des vues de la page qui terminent la visite."
+                tabs={[
+                  {
+                    key: "top",
+                    label: "Les plus vues",
+                    content: (
+                      <DataTable
+                        rows={cur.top_pages}
+                        header="Page"
+                        barValue={(r) => r.views}
+                        label={(r) => r.label}
+                        columns={[
+                          { key: "views", label: "Vues", render: (r) => nf(r.views), strong: true },
+                          { key: "visitors", label: "Visiteurs", render: (r) => nf(r.visitors) },
+                          { key: "time", label: "Temps moy.", render: (r) => duration(r.avg_time) },
+                          { key: "scroll", label: "Lecture", render: (r) => (r.avg_scroll === null ? "—" : pct(r.avg_scroll)) },
+                        ]}
+                      />
+                    ),
+                  },
+                  {
+                    key: "entry",
+                    label: "Entrée",
+                    content: (
+                      <DataTable
+                        rows={cur.entry_pages}
+                        header="Page d’entrée"
+                        barValue={(r) => r.visits}
+                        label={(r) => r.label}
+                        columns={[
+                          { key: "visits", label: "Visites", render: (r) => nf(r.visits), strong: true },
+                          { key: "bounce", label: "Rebond", render: (r) => pct(r.bounce) },
+                          { key: "leads", label: "Demandes", render: (r) => (r.leads ? nf(r.leads) : "—") },
+                        ]}
+                      />
+                    ),
+                  },
+                  {
+                    key: "exit",
+                    label: "Sortie",
+                    content: (
+                      <DataTable
+                        rows={cur.exit_pages}
+                        header="Page de sortie"
+                        barValue={(r) => r.exits}
+                        label={(r) => r.label}
+                        columns={[
+                          { key: "exits", label: "Sorties", render: (r) => nf(r.exits), strong: true },
+                          { key: "rate", label: "Taux", render: (r) => pct(r.exit_rate) },
+                        ]}
+                      />
+                    ),
+                  },
+                ]}
+              />
+
+              <TabbedCard
+                title="Acquisition"
+                subtitle="D’où viennent vos visiteurs (canal de la page d’entrée). Cliquez sur un canal pour filtrer."
+                footer="« Assistants IA » regroupe ChatGPT, Perplexity, Claude, Gemini, Copilot… Ajoutez ?utm_source=… à vos liens (Google Business, Instagram, e-mails) pour les suivre précisément."
+                tabs={[
+                  {
+                    key: "channel",
+                    label: "Canaux",
+                    content: dimTable(cur.dims.channel, "Canal", acquisitionCols, {
+                      href: (r) => hrefWith(filters, { channel: r.label }),
+                    }),
+                  },
+                  { key: "source", label: "Sources", content: dimTable(cur.dims.source, "Source", acquisitionCols) },
+                  {
+                    key: "referrer",
+                    label: "Référents",
+                    content: dimTable(cur.dims.referrer, "Site référent", acquisitionCols, {
+                      empty: "Aucun site référent sur cette période.",
+                    }),
+                  },
+                  {
+                    key: "utm_source",
+                    label: "Source UTM",
+                    content: dimTable(cur.dims.utm_source, "utm_source", acquisitionCols, {
+                      empty: "Aucun lien taggé utm_source.",
+                    }),
+                  },
+                  {
+                    key: "utm_medium",
+                    label: "Support UTM",
+                    content: dimTable(cur.dims.utm_medium, "utm_medium", acquisitionCols, {
+                      empty: "Aucun lien taggé utm_medium.",
+                    }),
+                  },
+                  {
+                    key: "utm_campaign",
+                    label: "Campagnes",
+                    content: dimTable(cur.dims.utm_campaign, "utm_campaign", acquisitionCols, {
+                      empty: "Aucune campagne UTM.",
+                    }),
+                  },
+                ]}
+              />
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <TabbedCard
+                  title="Géographie"
+                  subtitle={`${nf(visitorsTotal)} visiteur${visitorsTotal > 1 ? "s" : ""}`}
+                  tabs={[
+                    {
+                      key: "country",
+                      label: "Pays",
+                      content: dimTable(cur.dims.country, "Pays", geoCols, {
+                        label: (r) => `${flag(r.label)} ${countryName(r.label)}`,
+                        href: (r) => (r.label === "??" ? null : hrefWith(filters, { country: r.label })),
+                      }),
+                    },
+                    {
+                      key: "region",
+                      label: "Régions",
+                      content: dimTable(cur.dims.region, "Région", geoCols, {
+                        label: (r) => `${flag(placeCountry(r.label))} ${placeLabel(r.label, "region")}`,
+                      }),
+                    },
+                    {
+                      key: "city",
+                      label: "Villes",
+                      content: dimTable(cur.dims.city, "Ville", geoCols, {
+                        label: (r) => `${flag(placeCountry(r.label))} ${placeLabel(r.label, "city")}`,
+                      }),
+                    },
+                  ]}
                 />
-                <KpiCard label="En ligne" value={nf(summary.live_visitors)} hint="5 dernières minutes" />
+
+                <TabbedCard
+                  title="Technologie"
+                  subtitle="Appareils, logiciels et langues"
+                  tabs={[
+                    {
+                      key: "device",
+                      label: "Appareils",
+                      content: dimTable(cur.dims.device, "Appareil", shareCols, {
+                        label: (r) => DEVICE_LABELS[r.label] ?? r.label,
+                        href: (r) => (r.label === "inconnu" ? null : hrefWith(filters, { device: r.label })),
+                      }),
+                    },
+                    { key: "browser", label: "Navigateurs", content: dimTable(cur.dims.browser, "Navigateur", shareCols) },
+                    { key: "os", label: "Systèmes", content: dimTable(cur.dims.os, "Système", shareCols) },
+                    {
+                      key: "language",
+                      label: "Langues",
+                      content: dimTable(cur.dims.language, "Langue du navigateur", shareCols, {
+                        label: (r) => LANGUAGE_LABELS[r.label] ?? r.label,
+                      }),
+                    },
+                  ]}
+                />
               </div>
 
-              <Card title="Évolution">
-                <DailyChart data={summary.by_day} />
-              </Card>
-
-              {funnel && (
-                <Card title="Tunnel de conversion">
-                  <FunnelChart steps={funnel} />
-                </Card>
-              )}
-
-              <div className="grid gap-6 lg:grid-cols-2">
-                <Card title="Pages les plus vues">
-                  <RankList rows={summary.top_pages} metric="pageviews" />
-                </Card>
-                <Card title="Pages d’entrée">
-                  <RankList rows={summary.entry_pages} />
-                </Card>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-3">
-                <Card title="Sources de trafic">
-                  <RankList rows={summary.sources} />
-                </Card>
-                <Card title="Sites référents">
-                  <RankList rows={summary.referrers} empty="Aucun site référent" />
-                </Card>
-                <Card title="Campagnes (UTM)">
-                  <RankList rows={summary.campaigns} empty="Aucune campagne UTM" />
-                </Card>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-2">
-                <Card title="Pays">
-                  <RankList rows={summary.countries} format={countryLabel} />
-                </Card>
-                <Card title="Villes">
-                  <RankList rows={summary.cities} />
-                </Card>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-4">
-                <Card title="Appareils">
-                  <RankList rows={summary.devices} />
-                </Card>
-                <Card title="Navigateurs">
-                  <RankList rows={summary.browsers} />
-                </Card>
-                <Card title="Systèmes">
-                  <RankList rows={summary.os} />
-                </Card>
-                <Card title="Langues">
-                  <RankList rows={summary.languages} />
-                </Card>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-2">
-                <Card title="Heures de visite (Paris)">
-                  <HourChart data={summary.by_hour} />
-                </Card>
-                <Card title="Conversions">
-                  <RankList
-                    rows={summary.events}
-                    metric="count"
-                    format={(l) => EVENT_LABELS[l] ?? l}
-                    empty="Aucune conversion enregistrée"
-                  />
-                </Card>
-              </div>
-            </div>
+              <EventsCard events={cur.events} visitors={visitorsTotal} />
+            </>
           )}
+
+          <RecentVisits visits={recent} now={now} />
+
+          <p className="pb-6 text-center text-xs text-black/40">
+            Une visite = pages consultées sans pause de plus de 30 min. Un visiteur est compté une fois par jour
+            (identifiant renouvelé quotidiennement, par respect de la vie privée).
+          </p>
         </div>
       </main>
     </>
