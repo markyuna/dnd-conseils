@@ -130,7 +130,7 @@ export default function OffersSection() {
             <article
               key={offer.slug}
               className={[
-                "group relative flex min-h-[590px] w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] border p-7 sm:w-[58%] md:w-auto md:shrink transition-all duration-500 hover:-translate-y-1 sm:p-8",
+                "group relative flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] border p-5 sm:w-[58%] sm:p-8 md:min-h-[590px] md:w-auto md:shrink transition-all duration-500 hover:-translate-y-1",
                 offer.highlight
                   ? "border-[#d8c4ad]/80 bg-white text-[#111111] shadow-[0_34px_120px_rgba(216,196,173,0.34)]"
                   : "border-white/12 bg-white/[0.075] text-white shadow-[0_28px_100px_rgba(0,0,0,0.28)] backdrop-blur-2xl hover:border-[#d8c4ad]/55 hover:bg-white/[0.105] hover:shadow-[0_34px_120px_rgba(216,196,173,0.14)]",
@@ -171,10 +171,10 @@ export default function OffersSection() {
 
               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#d8c4ad] to-transparent opacity-80" />
 
-              <div className="relative z-10 pt-6">
+              <div className="relative z-10 pt-4 md:pt-6">
                 <div
                   className={[
-                    "mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] shadow-sm backdrop-blur-xl",
+                    "mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] md:mb-6 font-semibold uppercase tracking-[0.22em] shadow-sm backdrop-blur-xl",
                     offer.highlight
                       ? "border-black/10 bg-black/[0.035] text-[#9a8065]"
                       : "border-white/12 bg-white/[0.08] text-[#f0dac2]",
@@ -192,7 +192,7 @@ export default function OffersSection() {
 
                 <p
                   className={[
-                    "mb-4 text-[10px] font-semibold uppercase tracking-[0.24em]",
+                    "mb-2 hidden text-[10px] font-semibold uppercase tracking-[0.24em] md:mb-4 md:block",
                     offer.highlight ? "text-[#9a8065]" : "text-[#f0dac2]",
                   ].join(" ")}
                 >
@@ -201,7 +201,7 @@ export default function OffersSection() {
 
                 <h3
                   className={[
-                    "text-3xl font-semibold tracking-[-0.03em]",
+                    "text-2xl font-semibold tracking-[-0.03em] md:text-3xl",
                     offer.highlight
                       ? "text-[#111111]"
                       : "text-white drop-shadow-[0_14px_40px_rgba(255,255,255,0.08)]",
@@ -212,7 +212,7 @@ export default function OffersSection() {
 
                 <p
                   className={[
-                    "mt-4 text-4xl font-semibold tracking-[-0.03em]",
+                    "mt-2 text-3xl font-semibold tracking-[-0.03em] md:mt-4 md:text-4xl",
                     offer.highlight
                       ? "text-[#9a8065]"
                       : "text-[#d8c4ad] drop-shadow-[0_18px_55px_rgba(216,196,173,0.2)]",
@@ -223,7 +223,7 @@ export default function OffersSection() {
 
                 <p
                   className={[
-                    "mt-6 text-base leading-7",
+                    "mt-3 text-sm leading-6 md:mt-6 md:text-base md:leading-7",
                     offer.highlight ? "text-black/62" : "text-white/68",
                   ].join(" ")}
                 >
@@ -231,12 +231,12 @@ export default function OffersSection() {
                 </p>
               </div>
 
-              <div className="relative z-10 mt-9 space-y-4">
+              <div className="relative z-10 mt-4 space-y-1.5 md:mt-9 md:space-y-4">
                 {offer.features.map((feature) => (
                   <div
                     key={feature}
                     className={[
-                      "flex gap-3 rounded-2xl border px-3 py-3",
+                      "flex gap-3 rounded-2xl border px-3 py-1.5 md:py-3",
                       offer.highlight
                         ? "border-black/5 bg-black/[0.025]"
                         : "border-white/8 bg-white/[0.045]",
@@ -244,14 +244,14 @@ export default function OffersSection() {
                   >
                     <CheckCircle2
                       className={[
-                        "mt-0.5 h-5 w-5 shrink-0",
+                        "mt-0.5 h-4 w-4 shrink-0 md:h-5 md:w-5",
                         offer.highlight ? "text-[#9a8065]" : "text-[#f0dac2]",
                       ].join(" ")}
                     />
 
                     <span
                       className={[
-                        "text-sm leading-6",
+                        "text-sm leading-5 md:leading-6",
                         offer.highlight ? "text-black/70" : "text-white/76",
                       ].join(" ")}
                     >
@@ -261,10 +261,10 @@ export default function OffersSection() {
                 ))}
               </div>
 
-              <div className="relative z-10 mt-auto pt-10">
+              <div className="relative z-10 mt-auto pt-4 md:pt-10">
                 <p
                   className={[
-                    "mb-4 text-center text-xs font-medium",
+                    "mb-3 text-center text-xs font-medium md:mb-4",
                     offer.highlight ? "text-black/48" : "text-white/52",
                   ].join(" ")}
                 >
@@ -275,7 +275,7 @@ export default function OffersSection() {
                   href={offer.href}
                   aria-label={offer.cta}
                   className={[
-                    "group/link flex w-full items-center justify-center gap-2 rounded-full border px-6 py-4 text-center text-sm font-semibold shadow-lg transition-all duration-300",
+                    "group/link flex w-full items-center justify-center gap-2 rounded-full border px-6 py-3.5 text-center text-sm font-semibold shadow-lg md:py-4 transition-all duration-300",
                     offer.highlight
                       ? "border-black/10 bg-[#111111] text-white shadow-black/15 hover:bg-[#2a211b]"
                       : "border-white/15 bg-white/[0.08] text-white shadow-black/20 hover:border-[#d8c4ad]/55 hover:bg-[#d8c4ad]/18",
