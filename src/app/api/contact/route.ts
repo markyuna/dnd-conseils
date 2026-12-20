@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+import { ATTACHMENT_PREFIX, MAX_ATTACHMENTS, type LeadAttachment } from "@/lib/attachments";
 import { getOfferLabel } from "@/lib/offers";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -39,6 +40,26 @@ function normalizeDocuments(value: unknown) {
   }
 
   return String(value).trim();
+}
+
+function normalizeAttachments(value: unknown): LeadAttachment[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .filter(
+      (item) =>
+        item &&
+        typeof item.path === "string" &&
+        item.path.startsWith(ATTACHMENT_PREFIX) &&
+        !item.path.includes("..")
+    )
+    .slice(0, MAX_ATTACHMENTS)
+    .map((item) => ({
+      path: String(item.path),
+      name: String(item.name || "document").slice(0, 200),
+      size: Number(item.size) || 0,
+      type: String(item.type || ""),
+    }));
 }
 
 function escapeHtml(value: string) {
@@ -313,6 +334,7 @@ export async function POST(req: Request) {
     const timing = clean(body.timing);
     const budget = clean(body.budget);
     const documents = normalizeDocuments(body.documents);
+    const attachments = normalizeAttachments(body.attachments);
     const message = clean(body.message);
 
     if (!name || !email) {
@@ -337,6 +359,8 @@ export async function POST(req: Request) {
         timing,
         budget,
         documents,
+        // Colonne ajoutée par 20261220_lead_attachments.sql ; omise si aucun fichier.
+        ...(attachments.length > 0 ? { attachments } : {}),
         message,
         status: "new",
       })
@@ -367,7 +391,16 @@ export async function POST(req: Request) {
     const safeLots = escapeHtml(lots || "Non renseignés");
     const safeTiming = escapeHtml(timing || "Non renseigné");
     const safeBudget = escapeHtml(budget || "Non renseigné");
-    const safeDocuments = escapeHtml(documents || "Aucun document");
+    const safeDocuments = escapeHtml(
+      [
+        documents,
+        attachments.length > 0
+          ? `${attachments.length} fichier${attachments.length > 1 ? "s" : ""} joint${attachments.length > 1 ? "s" : ""} (voir l’admin)`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Aucun document"
+    );
     const safeMessage = escapeHtml(message || "Aucun message");
 
     if (resend) {

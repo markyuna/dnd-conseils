@@ -5,6 +5,11 @@ import { redirect } from "next/navigation";
 import AdminNav from "@/components/admin/AdminNav";
 import Navbar from "@/components/Navbar";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import {
+  ATTACHMENTS_BUCKET,
+  formatFileSize,
+  type LeadAttachment,
+} from "@/lib/attachments";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 import LeadStatusActions from "./LeadStatusActions";
@@ -26,6 +31,7 @@ type ContactRequest = {
   timing: string | null;
   budget: string | null;
   documents: string | string[] | null;
+  attachments?: LeadAttachment[] | null;
   message: string | null;
   status: string | null;
   created_at: string | null;
@@ -50,11 +56,45 @@ function formatDate(date: string | null) {
 function formatDocuments(documents: string | string[] | null) {
   if (!documents) return "Aucun document";
 
+  if (typeof documents === "string" && documents.trim().startsWith("[")) {
+    try {
+      const parsed = JSON.parse(documents);
+      if (Array.isArray(parsed)) documents = parsed.map(String);
+    } catch {
+      // keep raw string
+    }
+  }
+
   if (Array.isArray(documents)) {
     return documents.length > 0 ? documents.join(", ") : "Aucun document";
   }
 
   return documents.trim() || "Aucun document";
+}
+
+type SignedAttachment = LeadAttachment & { viewUrl: string | null; downloadUrl: string | null };
+
+async function signAttachments(
+  attachments: LeadAttachment[] | null | undefined
+): Promise<SignedAttachment[]> {
+  if (!Array.isArray(attachments)) return [];
+
+  const storage = supabaseAdmin.storage.from(ATTACHMENTS_BUCKET);
+
+  return Promise.all(
+    attachments.map(async (file) => {
+      const [view, download] = await Promise.all([
+        storage.createSignedUrl(file.path, 3600),
+        storage.createSignedUrl(file.path, 3600, { download: file.name }),
+      ]);
+
+      return {
+        ...file,
+        viewUrl: view.data?.signedUrl ?? null,
+        downloadUrl: download.data?.signedUrl ?? null,
+      };
+    })
+  );
 }
 
 function formatStatus(status: string | null) {
@@ -138,6 +178,13 @@ export default async function AdminLeadsPage() {
   }
 
   const leads = (data || []) as ContactRequest[];
+  const signedByLead = new Map(
+    await Promise.all(
+      leads.map(
+        async (lead) => [lead.id, await signAttachments(lead.attachments)] as const
+      )
+    )
+  );
 
   return (
     <>
@@ -224,6 +271,52 @@ export default async function AdminLeadsPage() {
                       {formatDocuments(lead.documents)}
                     </p>
                   </div>
+
+                  {(signedByLead.get(lead.id) ?? []).length > 0 && (
+                    <div className="min-w-0 rounded-2xl bg-[#f8f5f1] px-4 py-3 md:col-span-2 lg:col-span-4">
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#b49a7c]">
+                        Fichiers joints
+                      </p>
+
+                      <ul className="mt-2 space-y-2">
+                        {(signedByLead.get(lead.id) ?? []).map((file) => (
+                          <li
+                            key={file.path}
+                            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                          >
+                            <span className="min-w-0 truncate text-[13px] text-[#303030]">
+                              {file.name}{" "}
+                              <span className="text-[#999]">
+                                ({formatFileSize(file.size)})
+                              </span>
+                            </span>
+
+                            <span className="flex shrink-0 gap-2">
+                              {file.viewUrl && (
+                                <a
+                                  href={file.viewUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded-full bg-[#171412] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#927b63]"
+                                >
+                                  Ouvrir
+                                </a>
+                              )}
+                              {file.downloadUrl && (
+                                <a
+                                  href={file.downloadUrl}
+                                  download={file.name}
+                                  className="rounded-full border border-[#171412]/20 bg-white px-4 py-1.5 text-xs font-medium text-[#171412] transition hover:border-[#927b63]"
+                                >
+                                  Télécharger
+                                </a>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
