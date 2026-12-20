@@ -93,14 +93,14 @@ export default function OffersSection() {
         >
           <div className="pointer-events-none absolute left-1/2 top-[-80px] -z-10 h-[260px] w-[720px] -translate-x-1/2 rounded-full bg-[#d8c4ad]/18 blur-3xl" />
 
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.08] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#f0dac2] shadow-[0_18px_55px_rgba(0,0,0,0.25)] backdrop-blur-xl">
+          <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f0dac2]">
             <PackageCheck className="h-3.5 w-3.5" />
             Packs clés en main
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] text-white drop-shadow-[0_18px_50px_rgba(255,255,255,0.08)] md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_18px_50px_rgba(255,255,255,0.08)] md:text-6xl">
             Un accompagnement complet,
-            <span className="block bg-gradient-to-r from-[#ead6bd] via-white to-[#b49a7c] bg-clip-text text-transparent drop-shadow-[0_18px_55px_rgba(216,196,173,0.16)]">
+            <span className="block text-[#d8c4ad] drop-shadow-[0_18px_55px_rgba(216,196,173,0.16)]">
               adapté à votre projet.
             </span>
           </h2>
@@ -197,7 +197,7 @@ export default function OffersSection() {
 
                 <h3
                   className={[
-                    "text-3xl font-semibold tracking-[-0.04em]",
+                    "text-3xl font-semibold tracking-[-0.03em]",
                     offer.highlight
                       ? "text-[#111111]"
                       : "text-white drop-shadow-[0_14px_40px_rgba(255,255,255,0.08)]",
@@ -208,10 +208,10 @@ export default function OffersSection() {
 
                 <p
                   className={[
-                    "mt-4 text-4xl font-semibold tracking-[-0.04em]",
+                    "mt-4 text-4xl font-semibold tracking-[-0.03em]",
                     offer.highlight
                       ? "text-[#9a8065]"
-                      : "bg-gradient-to-r from-[#ead6bd] via-white to-[#b49a7c] bg-clip-text text-transparent drop-shadow-[0_18px_55px_rgba(216,196,173,0.2)]",
+                      : "text-[#d8c4ad] drop-shadow-[0_18px_55px_rgba(216,196,173,0.2)]",
                   ].join(" ")}
                 >
                   {offer.price}
@@ -232,7 +232,7 @@ export default function OffersSection() {
                   <div
                     key={feature}
                     className={[
-                      "flex gap-3 rounded-2xl border px-3 py-3 backdrop-blur-xl",
+                      "flex gap-3 rounded-2xl border px-3 py-3",
                       offer.highlight
                         ? "border-black/5 bg-black/[0.025]"
                         : "border-white/8 bg-white/[0.045]",

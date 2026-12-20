@@ -126,12 +126,12 @@ export default function DevisAnalysisExampleSection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#b49a7c]/25 bg-white/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8a6b4f] shadow-sm backdrop-blur">
+          <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a6b4f]">
             <FileSearch className="h-4 w-4" />
             Exemple concret
           </div>
 
-          <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#15110d] md:text-6xl">
+          <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#15110d] md:text-6xl">
             Ce que l’on peut repérer dans un devis.
           </h2>
 
@@ -151,7 +151,7 @@ export default function DevisAnalysisExampleSection() {
             ].map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white/65 px-4 py-4 text-sm font-medium text-[#2c2520] shadow-sm backdrop-blur"
+                className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white/65 px-4 py-4 text-sm font-medium text-[#2c2520] shadow-sm"
               >
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-[#8a6b4f]" />
                 {item}
@@ -184,11 +184,11 @@ export default function DevisAnalysisExampleSection() {
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.2rem] bg-[#15110d]/10" />
+          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-[#15110d]/10" />
 
-          <div className="relative overflow-hidden rounded-[2.2rem] border border-white/70 bg-white/80 p-4 shadow-[0_30px_100px_rgba(21,17,13,0.14)] backdrop-blur-xl sm:p-6">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 p-4 shadow-panel backdrop-blur-xl sm:p-6">
             <div className="grid gap-5 xl:grid-cols-[1fr_0.72fr]">
-              <div className="relative min-h-[560px] overflow-hidden rounded-[1.7rem] border border-black/5 bg-[#fbfaf7] p-5 shadow-inner sm:p-7">
+              <div className="relative min-h-[560px] overflow-hidden rounded-[1.5rem] border border-black/5 bg-[#fbfaf7] p-5 shadow-inner sm:p-7">
                 <div className="pointer-events-none absolute left-1/2 top-[-160px] h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[#b49a7c]/18 blur-3xl" />
 
                 <div className="relative mb-8 flex items-start justify-between gap-4 border-b border-black/10 pb-6">
@@ -201,7 +201,7 @@ export default function DevisAnalysisExampleSection() {
                       Devis exemple
                     </p>
 
-                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-[#15110d]">
+                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#15110d]">
                       Rénovation intérieure
                     </h3>
                   </div>
@@ -295,7 +295,7 @@ export default function DevisAnalysisExampleSection() {
                 })}
               </div>
 
-              <div className="rounded-[1.7rem] bg-[#15110d] p-5 text-white sm:p-6">
+              <div className="rounded-[1.5rem] bg-[#15110d] p-5 text-white sm:p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePoint.id}
@@ -314,7 +314,7 @@ export default function DevisAnalysisExampleSection() {
                       Point de vigilance
                     </p>
 
-                    <h3 className="text-3xl font-semibold tracking-[-0.04em]">
+                    <h3 className="text-3xl font-semibold tracking-[-0.03em]">
                       {activePoint.title}
                     </h3>
 

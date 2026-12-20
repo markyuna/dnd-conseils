@@ -49,7 +49,7 @@ export default function ContactSection() {
         <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(90deg,#111_1px,transparent_1px),linear-gradient(#111_1px,transparent_1px)] [background-size:72px_72px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,14 +57,14 @@ export default function ContactSection() {
           viewport={{ once: true, margin: "-80px" }}
           className="mx-auto mb-14 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9c7b5d] shadow-[0_12px_35px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+          <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9c7b5d]">
             <Sparkles className="h-4 w-4" />
             Contact
           </div>
 
-          <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-6xl lg:text-7xl">
+          <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl lg:text-7xl">
             Vous avez un projet
-            <span className="block bg-gradient-to-r from-[#111] via-[#7c654f] to-[#b49a7c] bg-clip-text text-transparent">
+            <span className="block text-[#9a7b5a]">
               de travaux&nbsp;?
             </span>
           </h2>
@@ -81,7 +81,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, margin: "-80px" }}
-          className="relative grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/78 shadow-[0_30px_100px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:grid-cols-[0.9fr_1.1fr]"
+          className="relative grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/78 shadow-panel backdrop-blur-xl lg:grid-cols-[0.9fr_1.1fr]"
         >
           <div className="relative overflow-hidden bg-[#171412] p-7 text-white md:p-10 lg:p-12">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(180,154,124,0.28),transparent_36%)]" />
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   Un premier pas simple
                 </p>
 
-                <h3 className="max-w-md text-3xl font-semibold leading-tight tracking-[-0.05em] md:text-4xl">
+                <h3 className="max-w-md text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                   Avancez avec plus de clarté avant de vous engager.
                 </h3>
 
@@ -137,7 +137,7 @@ export default function ContactSection() {
                 Comment commencer
               </p>
 
-              <h3 className="mt-3 max-w-lg text-3xl font-semibold tracking-[-0.05em] md:text-4xl">
+              <h3 className="mt-3 max-w-lg text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
                 Parlons de votre projet.
               </h3>
 
@@ -188,7 +188,7 @@ export default function ContactSection() {
               ))}
             </div>
 
-            <div className="relative mt-8 rounded-[1.6rem] border border-black/10 bg-[#171412] p-5 text-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+            <div className="relative mt-8 rounded-[1.5rem] border border-black/10 bg-[#171412] p-5 text-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
               <p className="text-sm text-white/55">
                 Pour un premier échange, contactez-nous directement :
               </p>
@@ -203,7 +203,7 @@ export default function ContactSection() {
                     DND Conseils
                   </p>
 
-                  <p className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-white">
+                  <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">
                     06.04.52.24.05
                   </p>
                 </div>

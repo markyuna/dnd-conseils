@@ -63,7 +63,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative z-10 px-6 py-16 md:px-16 md:py-20">
+      <div className="relative z-10 px-6 pb-28 pt-16 md:px-16 md:py-20">
         <motion.div
           initial="hidden"
           whileInView="visible"

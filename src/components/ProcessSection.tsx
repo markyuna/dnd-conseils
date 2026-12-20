@@ -64,7 +64,7 @@ export default function ProcessSection() {
         <div className="absolute left-1/2 top-1/3 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-[#171412]/5 blur-3xl" />
       </div>
 
-      <div className="relative z-20 mx-auto max-w-6xl">
+      <div className="relative z-20 mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,14 +72,14 @@ export default function ProcessSection() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-14 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9a8065] shadow-[0_12px_35px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+          <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a8065]">
             <Sparkles className="h-4 w-4" />
             Méthode
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] text-[#111] md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] md:text-6xl">
             Un processus clair pour éviter
-            <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+            <span className="block text-[#9a7b5a]">
               les décisions précipitées.
             </span>
           </h2>
@@ -120,7 +120,7 @@ export default function ProcessSection() {
                     delay: index * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative overflow-hidden rounded-[1.8rem] border border-white/70 bg-white/76 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition duration-500 hover:-translate-y-1 hover:border-[#b49a7c]/55 hover:bg-white/86 hover:shadow-[0_34px_100px_rgba(0,0,0,0.16)] sm:p-7"
+                  className="group relative overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/76 p-6 shadow-panel backdrop-blur-2xl transition duration-500 hover:-translate-y-1 hover:border-[#b49a7c]/55 hover:bg-white/86 hover:shadow-panel sm:p-7"
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.55),rgba(180,154,124,0.12),rgba(255,255,255,0.25))]" />
                   <div className="pointer-events-none absolute right-[-90px] top-[-90px] h-[220px] w-[220px] rounded-full bg-[#b49a7c]/0 blur-3xl transition duration-500 group-hover:bg-[#b49a7c]/20" />
@@ -139,7 +139,7 @@ export default function ProcessSection() {
                       </div>
                     </div>
 
-                    <h3 className="text-2xl font-semibold tracking-[-0.04em] text-[#111]">
+                    <h3 className="text-2xl font-semibold tracking-[-0.03em] text-[#111]">
                       {step.title}
                     </h3>
 
@@ -158,7 +158,7 @@ export default function ProcessSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ delay: 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-10 overflow-hidden rounded-[2rem] border border-white/70 bg-white/72 px-6 py-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.12)] backdrop-blur-2xl sm:px-8"
+          className="relative mt-10 overflow-hidden rounded-[2rem] border border-white/70 bg-white/72 px-6 py-8 text-center shadow-panel backdrop-blur-2xl sm:px-8"
         >
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.45),rgba(180,154,124,0.13),rgba(255,255,255,0.25))]" />
 

@@ -23,7 +23,7 @@ export default function FinalCtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#d8c4ad] backdrop-blur-xl"
+          className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d8c4ad]"
         >
           <ShieldCheck className="h-4 w-4" />
           Passez à l’action
@@ -38,10 +38,10 @@ export default function FinalCtaSection() {
             duration: 0.75,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] md:text-6xl"
+          className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl"
         >
           Un projet de travaux ?
-          <span className="block bg-gradient-to-r from-[#d8c4ad] via-white to-[#b49a7c] bg-clip-text text-transparent">
+          <span className="block text-[#d8c4ad]">
             Avancez avec plus de sérénité.
           </span>
         </motion.h2>
@@ -86,7 +86,7 @@ export default function FinalCtaSection() {
                 DND Conseils
               </p>
 
-              <p className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-white">
+              <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">
                 06.04.52.24.05
               </p>
             </div>

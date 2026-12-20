@@ -206,11 +206,11 @@ export default function ChantierRiskCalculatorSection() {
       <div className="relative mx-auto max-w-2xl">
         {/* Header */}
         <div className="mb-10 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8c4ad]">
+          <div className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d8c4ad]">
             <Gauge className="h-3.5 w-3.5" />
             Calculateur de risque
           </div>
-          <h2 className="text-3xl font-semibold tracking-[-0.045em] md:text-4xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
             Évaluez le risque de votre projet.
           </h2>
           <p className="mt-3 text-sm leading-7 text-white/52">
@@ -330,7 +330,7 @@ export default function ChantierRiskCalculatorSection() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
+                <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
                   {result.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-white/55">

@@ -294,7 +294,7 @@ export default function QuizAccompagnementSection() {
             Orientation personnalisée
           </div>
 
-          <h2 className="max-w-xl text-4xl font-semibold tracking-[-0.04em] text-[#15110d] md:text-5xl">
+          <h2 className="max-w-xl text-4xl font-semibold tracking-[-0.03em] text-[#15110d] md:text-5xl">
             Trouvez l’accompagnement le plus adapté à votre projet.
           </h2>
 
@@ -312,7 +312,7 @@ export default function QuizAccompagnementSection() {
             ].map((item) => (
               <div
                 key={item}
-                className="rounded-2xl border border-[#15110d]/10 bg-white/60 px-4 py-4 text-sm font-medium text-[#2c2520] shadow-sm backdrop-blur"
+                className="rounded-2xl border border-[#15110d]/10 bg-white/60 px-4 py-4 text-sm font-medium text-[#2c2520] shadow-sm"
               >
                 <CheckCircle2 className="mb-3 h-5 w-5 text-[#8a6b4f]" />
                 {item}
@@ -328,9 +328,9 @@ export default function QuizAccompagnementSection() {
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="relative"
         >
-          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.2rem] bg-[#15110d]/10" />
+          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-[#15110d]/10" />
 
-          <div className="relative overflow-hidden rounded-[2.2rem] border border-white/70 bg-white/85 p-5 shadow-[0_30px_100px_rgba(21,17,13,0.16)] backdrop-blur md:p-7">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-panel backdrop-blur md:p-7">
             <div className="mb-7">
               <div className="mb-3 flex items-center justify-between gap-4 text-sm font-medium text-[#6f655d]">
                 <span>
@@ -442,7 +442,7 @@ export default function QuizAccompagnementSection() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="relative overflow-hidden rounded-[1.7rem] bg-[#15110d] p-6 text-white md:p-8"
+                  className="relative overflow-hidden rounded-[1.5rem] bg-[#15110d] p-6 text-white md:p-8"
                 >
                   <div className="pointer-events-none absolute right-[-120px] top-[-120px] h-[260px] w-[260px] rounded-full bg-[#b49a7c]/30 blur-3xl" />
 
@@ -456,7 +456,7 @@ export default function QuizAccompagnementSection() {
                       {result.label}
                     </p>
 
-                    <h3 className="text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+                    <h3 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
                       {result.title}
                     </h3>
 
