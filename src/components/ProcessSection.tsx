@@ -77,7 +77,7 @@ export default function ProcessSection() {
             Méthode
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] text-[#111] md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] md:text-6xl">
             Un processus clair pour éviter
             <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
               les décisions précipitées.
@@ -139,7 +139,7 @@ export default function ProcessSection() {
                       </div>
                     </div>
 
-                    <h3 className="text-2xl font-semibold tracking-[-0.04em] text-[#111]">
+                    <h3 className="text-2xl font-semibold tracking-[-0.03em] text-[#111]">
                       {step.title}
                     </h3>
 

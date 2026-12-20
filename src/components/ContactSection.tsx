@@ -62,7 +62,7 @@ export default function ContactSection() {
             Contact
           </div>
 
-          <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-6xl lg:text-7xl">
+          <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl lg:text-7xl">
             Vous avez un projet
             <span className="block bg-gradient-to-r from-[#111] via-[#7c654f] to-[#b49a7c] bg-clip-text text-transparent">
               de travaux&nbsp;?
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   Un premier pas simple
                 </p>
 
-                <h3 className="max-w-md text-3xl font-semibold leading-tight tracking-[-0.05em] md:text-4xl">
+                <h3 className="max-w-md text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                   Avancez avec plus de clarté avant de vous engager.
                 </h3>
 
@@ -137,7 +137,7 @@ export default function ContactSection() {
                 Comment commencer
               </p>
 
-              <h3 className="mt-3 max-w-lg text-3xl font-semibold tracking-[-0.05em] md:text-4xl">
+              <h3 className="mt-3 max-w-lg text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
                 Parlons de votre projet.
               </h3>
 
@@ -203,7 +203,7 @@ export default function ContactSection() {
                     DND Conseils
                   </p>
 
-                  <p className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-white">
+                  <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">
                     06.04.52.24.05
                   </p>
                 </div>

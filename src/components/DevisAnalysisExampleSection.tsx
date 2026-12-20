@@ -131,7 +131,7 @@ export default function DevisAnalysisExampleSection() {
             Exemple concret
           </div>
 
-          <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#15110d] md:text-6xl">
+          <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#15110d] md:text-6xl">
             Ce que l’on peut repérer dans un devis.
           </h2>
 
@@ -201,7 +201,7 @@ export default function DevisAnalysisExampleSection() {
                       Devis exemple
                     </p>
 
-                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-[#15110d]">
+                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#15110d]">
                       Rénovation intérieure
                     </h3>
                   </div>
@@ -314,7 +314,7 @@ export default function DevisAnalysisExampleSection() {
                       Point de vigilance
                     </p>
 
-                    <h3 className="text-3xl font-semibold tracking-[-0.04em]">
+                    <h3 className="text-3xl font-semibold tracking-[-0.03em]">
                       {activePoint.title}
                     </h3>
 

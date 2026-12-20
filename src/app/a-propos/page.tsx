@@ -98,7 +98,7 @@ export default function AboutPage() {
                 À propos
               </div>
 
-              <h1 className="max-w-xl text-4xl font-semibold leading-[1.03] tracking-[-0.05em] md:text-5xl lg:text-6xl">
+              <h1 className="max-w-xl text-4xl font-semibold leading-[1.03] tracking-[-0.03em] md:text-5xl lg:text-6xl">
                 Une expertise travaux pensée pour décider avec clarté.
               </h1>
 
@@ -175,7 +175,7 @@ export default function AboutPage() {
                   <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#9a7d5c]">
                     Une approche personnelle
                   </p>
-                  <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.04em] md:text-4xl">
+                  <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                     Derrière chaque projet, il y a des décisions importantes.
                   </h2>
                   <p className="mt-6 max-w-2xl text-base leading-8 text-[#6a5f54]">
@@ -211,7 +211,7 @@ export default function AboutPage() {
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#9a7d5c]">Expertise</p>
-                <h2 className="max-w-lg text-3xl font-semibold leading-tight tracking-[-0.045em] md:text-4xl">
+                <h2 className="max-w-lg text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                   Un accompagnement précis, du premier doute à la bonne décision.
                 </h2>
               </div>
@@ -254,7 +254,7 @@ export default function AboutPage() {
             <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#b49a7c]">Valeurs & méthode</p>
-                <h2 className="text-3xl font-semibold leading-tight tracking-[-0.045em] md:text-4xl">
+                <h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                   Ce qui guide chaque intervention.
                 </h2>
               </div>
@@ -318,7 +318,7 @@ export default function AboutPage() {
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#9a7d5c]">
               Votre projet commence ici
             </p>
-            <h2 className="text-3xl font-semibold tracking-[-0.045em] md:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
               Parlons de votre projet avec clarté.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[#6a5f54]">

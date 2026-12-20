@@ -98,7 +98,7 @@ export default function OffersSection() {
             Packs clés en main
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] text-white drop-shadow-[0_18px_50px_rgba(255,255,255,0.08)] md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_18px_50px_rgba(255,255,255,0.08)] md:text-6xl">
             Un accompagnement complet,
             <span className="block bg-gradient-to-r from-[#ead6bd] via-white to-[#b49a7c] bg-clip-text text-transparent drop-shadow-[0_18px_55px_rgba(216,196,173,0.16)]">
               adapté à votre projet.
@@ -197,7 +197,7 @@ export default function OffersSection() {
 
                 <h3
                   className={[
-                    "text-3xl font-semibold tracking-[-0.04em]",
+                    "text-3xl font-semibold tracking-[-0.03em]",
                     offer.highlight
                       ? "text-[#111111]"
                       : "text-white drop-shadow-[0_14px_40px_rgba(255,255,255,0.08)]",
@@ -208,7 +208,7 @@ export default function OffersSection() {
 
                 <p
                   className={[
-                    "mt-4 text-4xl font-semibold tracking-[-0.04em]",
+                    "mt-4 text-4xl font-semibold tracking-[-0.03em]",
                     offer.highlight
                       ? "text-[#9a8065]"
                       : "bg-gradient-to-r from-[#ead6bd] via-white to-[#b49a7c] bg-clip-text text-transparent drop-shadow-[0_18px_55px_rgba(216,196,173,0.2)]",

@@ -91,7 +91,7 @@ export default async function SeoServicePage({ params }: Props) {
                   {page.eyebrow}
                 </div>
 
-                <h1 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-[#17130f] md:text-5xl lg:text-6xl">
+                <h1 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#17130f] md:text-5xl lg:text-6xl">
                   {page.h1}
                 </h1>
 
@@ -195,7 +195,7 @@ export default async function SeoServicePage({ params }: Props) {
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#b49a7c]">
                   Questions fréquentes
                 </p>
-                <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] md:text-4xl">
+                <h2 className="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">
                   Les réponses avant de vous engager
                 </h2>
               </div>
@@ -263,7 +263,7 @@ export default async function SeoServicePage({ params }: Props) {
               <CheckCircle2 className="h-3.5 w-3.5" />
               Sans engagement
             </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
               Prêt à avancer avec plus de clarté ?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-8 text-[#6f6257]">

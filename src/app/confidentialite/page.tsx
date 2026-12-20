@@ -86,7 +86,7 @@ export default function ConfidentialitePage() {
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#9a8065]">
               Données personnelles · RGPD
             </p>
-            <h1 className="text-3xl font-semibold tracking-[-0.045em] text-[#111] sm:text-4xl">
+            <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#111] sm:text-4xl">
               Politique de confidentialité
             </h1>
             <p className="mt-3 text-sm text-[#7a7068]">

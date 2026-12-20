@@ -115,7 +115,7 @@ export default function ServicesSection() {
               Formules à la carte
             </div>
 
-            <h2 className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] text-[#111111] md:text-6xl">
+            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111111] md:text-6xl">
               Une aide concrète,
               <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
                 au bon moment.

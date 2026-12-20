@@ -4,8 +4,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 
 const trustItems = [
   "Conseiller indépendant",
@@ -72,7 +73,7 @@ export default function HeroSection() {
               duration: 0.85,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mx-auto max-w-5xl text-4xl font-semibold leading-[0.95] tracking-[-0.055em] text-[#111] sm:text-5xl md:text-6xl lg:mx-0 lg:text-[4.35rem]"
+            className="mx-auto max-w-5xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] sm:text-5xl md:text-6xl lg:mx-0 lg:text-[4.35rem]"
           >
             Conseil travaux indépendant
             <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
@@ -88,7 +89,7 @@ export default function HeroSection() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mx-auto mt-7 max-w-2xl text-base leading-8 text-black/55 sm:text-lg lg:mx-0"
+            className="mx-auto mt-7 max-w-2xl text-base leading-8 text-black/65 sm:text-lg lg:mx-0"
           >
             Un regard indépendant pour clarifier vos choix, anticiper les
             risques et éviter que votre chantier ne devienne une source de
@@ -98,8 +99,29 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.32, duration: 0.6 }}
+            className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
+          >
+            <Link
+              href="/devis"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-7 py-4 text-sm font-semibold text-white shadow-[0_18px_45px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#b49a7c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b49a7c]"
+            >
+              Demander une étude gratuite
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/#offres"
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-7 py-4 text-sm font-semibold text-[#1a1a1a] transition duration-300 hover:border-[#1a1a1a] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b49a7c]"
+            >
+              Découvrir nos offres
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.38, duration: 0.6 }}
-            className="mt-9 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm text-black/55 lg:justify-start"
+            className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm text-black/65 lg:justify-start"
           >
             {trustItems.map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
@@ -127,7 +149,7 @@ export default function HeroSection() {
 
             <div className="relative">
               <div className="mb-5 flex items-center justify-between gap-4 px-1 sm:px-2">
-                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.05em] text-[#111] sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#111] sm:text-3xl">
                   Le bon accompagnement change tout.
                 </h2>
 
@@ -226,7 +248,7 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <p className="mt-4 px-2 text-center text-[10px] font-semibold uppercase tracking-[0.28em] text-black/35 sm:text-xs">
+              <p className="mt-4 px-2 text-center text-[10px] font-semibold uppercase tracking-[0.28em] text-black/50 sm:text-xs">
                 Glissez pour comparer
               </p>
             </div>

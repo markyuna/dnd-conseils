@@ -425,7 +425,7 @@ function DevisPageContent() {
                 initial={{ opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.14 }}
-                className="text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl"
+                className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl"
               >
                 {pageTitle}
               </motion.h1>

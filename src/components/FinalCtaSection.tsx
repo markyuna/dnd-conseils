@@ -38,7 +38,7 @@ export default function FinalCtaSection() {
             duration: 0.75,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] md:text-6xl"
+          className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl"
         >
           Un projet de travaux ?
           <span className="block bg-gradient-to-r from-[#d8c4ad] via-white to-[#b49a7c] bg-clip-text text-transparent">
@@ -86,7 +86,7 @@ export default function FinalCtaSection() {
                 DND Conseils
               </p>
 
-              <p className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-white">
+              <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">
                 06.04.52.24.05
               </p>
             </div>

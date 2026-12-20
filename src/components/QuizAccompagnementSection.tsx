@@ -294,7 +294,7 @@ export default function QuizAccompagnementSection() {
             Orientation personnalisée
           </div>
 
-          <h2 className="max-w-xl text-4xl font-semibold tracking-[-0.04em] text-[#15110d] md:text-5xl">
+          <h2 className="max-w-xl text-4xl font-semibold tracking-[-0.03em] text-[#15110d] md:text-5xl">
             Trouvez l’accompagnement le plus adapté à votre projet.
           </h2>
 
@@ -456,7 +456,7 @@ export default function QuizAccompagnementSection() {
                       {result.label}
                     </p>
 
-                    <h3 className="text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+                    <h3 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
                       {result.title}
                     </h3>
 

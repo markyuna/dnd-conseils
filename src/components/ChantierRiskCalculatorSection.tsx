@@ -210,7 +210,7 @@ export default function ChantierRiskCalculatorSection() {
             <Gauge className="h-3.5 w-3.5" />
             Calculateur de risque
           </div>
-          <h2 className="text-3xl font-semibold tracking-[-0.045em] md:text-4xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">
             Évaluez le risque de votre projet.
           </h2>
           <p className="mt-3 text-sm leading-7 text-white/52">
@@ -330,7 +330,7 @@ export default function ChantierRiskCalculatorSection() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
+                <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
                   {result.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-white/55">

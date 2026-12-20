@@ -70,7 +70,7 @@ export default function TestimonialsSection() {
             Situations fréquentes
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#111] md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#111] md:text-6xl">
             Vous vous reconnaissez
             <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
               dans l’une de ces situations ?
@@ -112,7 +112,7 @@ export default function TestimonialsSection() {
                   Accompagnement humain
                 </p>
 
-                <h3 className="text-3xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-5xl">
+                <h3 className="text-3xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl">
                   Un regard extérieur pour décider avec plus de clarté.
                 </h3>
 
@@ -156,7 +156,7 @@ export default function TestimonialsSection() {
                       </div>
 
                       <div className="relative">
-                        <h4 className="text-xl font-semibold leading-tight tracking-[-0.04em] text-[#111]">
+                        <h4 className="text-xl font-semibold leading-tight tracking-[-0.03em] text-[#111]">
                           {item.title}
                         </h4>
 
