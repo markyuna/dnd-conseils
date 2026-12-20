@@ -22,6 +22,10 @@ type ContactRequestPayload = {
   documents?: string[];
   attachments?: LeadAttachment[];
   message?: string;
+  /** Champ piège anti-spam : doit rester vide. */
+  website?: string;
+  /** Horodatage (ms) de l'affichage du formulaire. */
+  startedAt?: number;
 };
 
 type ContactRequestResponse = {

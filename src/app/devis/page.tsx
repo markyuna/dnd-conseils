@@ -2,7 +2,7 @@
 
 "use client";
 
-import { FormEvent, Suspense, useMemo, useState } from "react";
+import { FormEvent, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -215,6 +215,12 @@ function DevisPageContent() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
+  // Anti-spam : moment d'affichage du formulaire (vérifié côté serveur).
+  const startedAtRef = useRef(0);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
+
   function resetSelections() {
     setSelectedProjectType(null);
     setSelectedSurface("");
@@ -280,6 +286,8 @@ function DevisPageContent() {
       documents: selectedDocuments,
       attachments: [] as Awaited<ReturnType<typeof uploadLeadFiles>>,
       message: [formulaMessage, message].filter(Boolean).join("\n\n"),
+      website: String(formData.get("website") ?? ""),
+      startedAt: startedAtRef.current,
     };
 
     setStatus("loading");
@@ -534,6 +542,23 @@ function DevisPageContent() {
                 className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-[2rem] border border-black/5 bg-white/85 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.10)] backdrop-blur-xl md:p-10"
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#b49a7c] to-transparent" />
+
+                {/* Champ piège anti-spam : invisible pour les humains. */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label>
+                    Ne pas remplir
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      defaultValue=""
+                    />
+                  </label>
+                </div>
 
                 <div className="mb-10">
                   <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#a89278]/20 bg-[#f6f2ee] px-4 py-2 text-xs font-medium uppercase tracking-[0.25em] text-[#7d6a52]">

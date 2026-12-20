@@ -4,6 +4,13 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 import { ATTACHMENT_PREFIX, MAX_ATTACHMENTS, type LeadAttachment } from "@/lib/attachments";
+import {
+  checkBotSignals,
+  EMAIL_LIMIT_PER_HOUR,
+  getClientIp,
+  isIpRateLimited,
+  isPlausibleEmail,
+} from "@/lib/antispam";
 import { getOfferLabel } from "@/lib/offers";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -314,6 +321,33 @@ export async function POST(req: Request) {
       );
     }
 
+    const verdict = checkBotSignals(body as Record<string, unknown>);
+
+    if (verdict === "bot") {
+      // Réponse « succès » volontaire : le robot ne sait pas qu'il a été repéré.
+      return NextResponse.json({ success: true });
+    }
+
+    if (verdict === "stale-form") {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Veuillez actualiser la page puis renvoyer votre demande.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (isIpRateLimited(getClientIp(req))) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Trop de demandes envoyées. Réessayez dans une heure.",
+        },
+        { status: 429 }
+      );
+    }
+
     const name = clean(body.name);
     const email = clean(body.email);
     const phone = clean(body.phone);
@@ -341,6 +375,31 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { success: false, error: "Nom et email obligatoires" },
         { status: 400 }
+      );
+    }
+
+    if (!isPlausibleEmail(email) || name.length > 120 || message.length > 5000) {
+      return NextResponse.json(
+        { success: false, error: "Informations invalides" },
+        { status: 400 }
+      );
+    }
+
+    // Limite par email (partagée entre instances, via la base).
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: recentCount } = await supabaseAdmin
+      .from("contact_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("email", email)
+      .gte("created_at", oneHourAgo);
+
+    if ((recentCount ?? 0) >= EMAIL_LIMIT_PER_HOUR) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Trop de demandes envoyées. Réessayez dans une heure.",
+        },
+        { status: 429 }
       );
     }
 
