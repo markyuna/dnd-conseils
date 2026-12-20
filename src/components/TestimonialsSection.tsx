@@ -2,10 +2,11 @@
 
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+
+import SwipeCarousel from "./SwipeCarousel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -46,28 +47,7 @@ const situations = [
   },
 ];
 
-const CARD_GAP = 16;
-
 export default function TestimonialsSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeCard, setActiveCard] = useState(0);
-
-  const cardStep = () => {
-    const card = trackRef.current?.firstElementChild as HTMLElement | null;
-    return card ? card.offsetWidth + CARD_GAP : 0;
-  };
-
-  const handleTrackScroll = (event: React.UIEvent<HTMLDivElement>) => {
-    const step = cardStep();
-    if (!step) return;
-    const index = Math.round(event.currentTarget.scrollLeft / step);
-    setActiveCard(Math.min(Math.max(index, 0), situations.length - 1));
-  };
-
-  const goToCard = (index: number) => {
-    trackRef.current?.scrollTo({ left: index * cardStep(), behavior: "smooth" });
-  };
-
   return (
     <section
       id="situations-frequentes"
@@ -150,14 +130,10 @@ export default function TestimonialsSection() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* Mobile : carrousel horizontal (swipe + snap). md+ : grille 3 colonnes. */}
-                <div
-                  ref={trackRef}
-                  onScroll={handleTrackScroll}
-                  role="group"
-                  aria-roledescription="carrousel"
-                  aria-label="Situations fréquentes"
-                  className="-mx-5 -mb-4 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-6 pt-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mb-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 md:pt-0 [&::-webkit-scrollbar]:hidden"
+                <SwipeCarousel
+                  labels={situations.map((item) => item.title)}
+                  ariaLabel="Situations fréquentes"
+                  trackClassName="-mx-5 -mb-4 scroll-px-5 gap-4 px-5 pb-6 pt-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mb-0 md:grid-cols-3 md:px-0 md:pb-0 md:pt-0"
                 >
                 {situations.map((item) => {
                   const Icon = item.icon;
@@ -214,27 +190,7 @@ export default function TestimonialsSection() {
                     </article>
                   );
                 })}
-                </div>
-
-                <div
-                  className="mt-4 flex items-center justify-center gap-2 md:hidden"
-                  aria-label="Choisir une situation"
-                >
-                  {situations.map((item, index) => (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => goToCard(index)}
-                      aria-label={`Afficher : ${item.title}`}
-                      aria-current={activeCard === index}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        activeCard === index
-                          ? "w-6 bg-white"
-                          : "w-2 bg-white/40"
-                      }`}
-                    />
-                  ))}
-                </div>
+                </SwipeCarousel>
               </motion.div>
             </div>
           </div>

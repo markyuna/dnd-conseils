@@ -4,6 +4,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+
+import SwipeCarousel from "./SwipeCarousel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -113,20 +115,22 @@ export default function OffersSection() {
 
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <motion.div
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <SwipeCarousel
+          labels={offers.map((offer) => offer.title)}
+          ariaLabel="Packs clés en main"
+          trackClassName="-mx-4 -mb-6 scroll-px-4 gap-5 px-4 pb-8 pt-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:mb-0 md:grid-cols-3 md:gap-6 md:px-0 md:pb-0 md:pt-0"
+        >
           {offers.map((offer, index) => (
-            <motion.article
+            <article
               key={offer.slug}
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.65,
-                delay: index * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
               className={[
-                "group relative flex min-h-[590px] flex-col overflow-hidden rounded-[2rem] border p-7 transition-all duration-500 hover:-translate-y-1 sm:p-8",
+                "group relative flex min-h-[590px] w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] border p-7 sm:w-[58%] md:w-auto md:shrink transition-all duration-500 hover:-translate-y-1 sm:p-8",
                 offer.highlight
                   ? "border-[#d8c4ad]/80 bg-white text-[#111111] shadow-[0_34px_120px_rgba(216,196,173,0.34)]"
                   : "border-white/12 bg-white/[0.075] text-white shadow-[0_28px_100px_rgba(0,0,0,0.28)] backdrop-blur-2xl hover:border-[#d8c4ad]/55 hover:bg-white/[0.105] hover:shadow-[0_34px_120px_rgba(216,196,173,0.14)]",
@@ -282,9 +286,10 @@ export default function OffersSection() {
                 </Link>
 
               </div>
-            </motion.article>
+            </article>
           ))}
-        </div>
+        </SwipeCarousel>
+        </motion.div>
       </div>
     </section>
   );
