@@ -10,6 +10,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
+  Paperclip,
+  X,
   MessageSquareText,
   ShieldCheck,
   Sparkles,
@@ -17,7 +19,15 @@ import {
 
 import Navbar from "@/components/Navbar";
 import { offers as formulaLabels } from "@/lib/offers";
-import { createContactRequest } from "@/services/contact";
+import {
+  ACCEPT_ATTRIBUTE,
+  ALLOWED_EXTENSIONS,
+  MAX_ATTACHMENTS,
+  MAX_ATTACHMENT_SIZE,
+  formatFileSize,
+  getExtension,
+} from "@/lib/attachments";
+import { createContactRequest, uploadLeadFiles } from "@/services/contact";
 
 const projectTypes = [
   "Rénovation complète",
@@ -200,6 +210,8 @@ function DevisPageContent() {
   const [selectedTiming, setSelectedTiming] = useState("");
   const [selectedBudget, setSelectedBudget] = useState("");
   const [selectedDocuments, setSelectedDocuments] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
+  const [fileError, setFileError] = useState("");
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -216,6 +228,30 @@ function DevisPageContent() {
     setSelectedTiming("");
     setSelectedBudget("");
     setSelectedDocuments([]);
+    setFiles([]);
+    setFileError("");
+  }
+
+  function handleFilesChange(list: FileList | null) {
+    if (!list) return;
+
+    const next = [...files];
+    let error = "";
+
+    for (const file of Array.from(list)) {
+      if (!ALLOWED_EXTENSIONS[getExtension(file.name)]) {
+        error = `Format non accepté : ${file.name}`;
+      } else if (file.size > MAX_ATTACHMENT_SIZE) {
+        error = `${file.name} dépasse ${formatFileSize(MAX_ATTACHMENT_SIZE)}`;
+      } else if (next.length >= MAX_ATTACHMENTS) {
+        error = `${MAX_ATTACHMENTS} fichiers maximum`;
+      } else {
+        next.push(file);
+      }
+    }
+
+    setFiles(next);
+    setFileError(error);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -248,6 +284,7 @@ function DevisPageContent() {
       timing: selectedTiming,
       budget: selectedBudget,
       documents: selectedDocuments,
+      attachments: [] as Awaited<ReturnType<typeof uploadLeadFiles>>,
       message: [formulaMessage, message].filter(Boolean).join("\n\n"),
       website: String(formData.get("website") ?? ""),
       startedAt: startedAtRef.current,
@@ -257,6 +294,7 @@ function DevisPageContent() {
     setErrorMessage("");
 
     try {
+      payload.attachments = await uploadLeadFiles(files);
       await createContactRequest(payload);
 
       form.reset();
@@ -648,6 +686,61 @@ function DevisPageContent() {
                       )
                     }
                   />
+
+                  <div className="mt-5">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-[#7d6a52] px-4 py-2 text-sm text-[#7d6a52] transition hover:bg-[#f6f2ee]">
+                      <Paperclip size={16} />
+                      Joindre des fichiers
+                      <input
+                        type="file"
+                        multiple
+                        accept={ACCEPT_ATTRIBUTE}
+                        className="sr-only"
+                        onChange={(event) => {
+                          handleFilesChange(event.target.files);
+                          event.target.value = "";
+                        }}
+                      />
+                    </label>
+                    <p className="mt-2 text-xs text-neutral-500">
+                      PDF, images, Word ou Excel — {MAX_ATTACHMENTS} fichiers max,{" "}
+                      {formatFileSize(MAX_ATTACHMENT_SIZE)} chacun.
+                    </p>
+
+                    {fileError && (
+                      <p className="mt-2 text-xs text-red-600">{fileError}</p>
+                    )}
+
+                    {files.length > 0 && (
+                      <ul className="mt-3 space-y-2">
+                        {files.map((file, index) => (
+                          <li
+                            key={`${file.name}-${index}`}
+                            className="flex items-center justify-between gap-3 rounded-xl bg-[#f6f2ee] px-4 py-2 text-sm text-neutral-700"
+                          >
+                            <span className="truncate">
+                              {file.name}{" "}
+                              <span className="text-neutral-400">
+                                ({formatFileSize(file.size)})
+                              </span>
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Retirer ${file.name}`}
+                              onClick={() =>
+                                setFiles((current) =>
+                                  current.filter((_, i) => i !== index)
+                                )
+                              }
+                              className="text-neutral-400 hover:text-neutral-900"
+                            >
+                              <X size={16} />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </FormBlock>
 
                 <FormBlock title="Message complémentaire">

@@ -1,5 +1,7 @@
 // src/services/contact.ts
 
+import { ATTACHMENTS_BUCKET, type LeadAttachment } from "@/lib/attachments";
+import { supabase } from "@/lib/supabase";
 import { trackEvent } from "@/lib/track";
 
 type ContactRequestPayload = {
@@ -18,6 +20,7 @@ type ContactRequestPayload = {
   timing?: string;
   budget?: string;
   documents?: string[];
+  attachments?: LeadAttachment[];
   message?: string;
   /** Champ piège anti-spam : doit rester vide. */
   website?: string;
@@ -58,4 +61,41 @@ export async function createContactRequest(payload: ContactRequestPayload) {
   trackEvent("lead_submitted");
 
   return data;
+}
+export async function uploadLeadFiles(files: File[]): Promise<LeadAttachment[]> {
+  if (files.length === 0) return [];
+
+  const response = await fetch("/api/contact/upload-urls", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      files: files.map((file) => ({ name: file.name, size: file.size })),
+    }),
+  });
+
+  const data = (await response.json().catch(() => null)) as {
+    success: boolean;
+    error?: string;
+    uploads?: { path: string; token: string }[];
+  } | null;
+
+  if (!response.ok || !data?.success || !data.uploads) {
+    throw new Error(data?.error || "Envoi des fichiers impossible.");
+  }
+
+  return Promise.all(
+    files.map(async (file, index) => {
+      const { path, token } = data.uploads![index];
+
+      const { error } = await supabase.storage
+        .from(ATTACHMENTS_BUCKET)
+        .uploadToSignedUrl(path, token, file, {
+          contentType: file.type || undefined,
+        });
+
+      if (error) throw new Error(`Échec de l'envoi de ${file.name}`);
+
+      return { path, name: file.name, size: file.size, type: file.type };
+    })
+  );
 }
