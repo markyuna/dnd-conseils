@@ -6,6 +6,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import PageViewTracker from "@/components/analytics/PageViewTracker";
 import Footer from "@/components/Footer";
 import HelpBot from "@/components/HelpBot";
+import MotionProvider from "@/components/MotionProvider";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteGraphSchema } from "@/lib/schema";
 import { rootMetadata, seoConfig } from "@/lib/seo";
@@ -43,14 +44,16 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#f8f5f2] text-[#1a1a1a]">
         <JsonLd data={siteGraphSchema()} />
 
-        <div className="flex min-h-screen flex-col">
-          {/* Chaque page rend son propre <main> : ici un simple conteneur. */}
-          <div className="flex-1">{children}</div>
+        <MotionProvider>
+          <div className="flex min-h-screen flex-col">
+            {/* Chaque page rend son propre <main> : ici un simple conteneur. */}
+            <div className="flex-1">{children}</div>
 
-          <Footer />
-        </div>
+            <Footer />
+          </div>
 
-        <HelpBot />
+          <HelpBot />
+        </MotionProvider>
         <PageViewTracker />
       </body>
     </html>

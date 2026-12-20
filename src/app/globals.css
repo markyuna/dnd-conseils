@@ -52,3 +52,16 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Focus clavier visible et cohérent sur tout le site */
+:where(a, button, summary, [role="button"], [role="slider"], [tabindex]):focus-visible {
+  outline: 2px solid #b49a7c;
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: #b49a7c;
+  box-shadow: 0 1px 0 0 #b49a7c;
+}
