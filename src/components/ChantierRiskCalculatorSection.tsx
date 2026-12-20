@@ -206,7 +206,7 @@ export default function ChantierRiskCalculatorSection() {
       <div className="relative mx-auto max-w-2xl">
         {/* Header */}
         <div className="mb-10 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8c4ad]">
+          <div className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d8c4ad]">
             <Gauge className="h-3.5 w-3.5" />
             Calculateur de risque
           </div>

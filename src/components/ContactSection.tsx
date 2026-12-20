@@ -49,7 +49,7 @@ export default function ContactSection() {
         <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(90deg,#111_1px,transparent_1px),linear-gradient(#111_1px,transparent_1px)] [background-size:72px_72px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,14 +57,14 @@ export default function ContactSection() {
           viewport={{ once: true, margin: "-80px" }}
           className="mx-auto mb-14 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9c7b5d] shadow-[0_12px_35px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+          <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9c7b5d]">
             <Sparkles className="h-4 w-4" />
             Contact
           </div>
 
           <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl lg:text-7xl">
             Vous avez un projet
-            <span className="block bg-gradient-to-r from-[#111] via-[#7c654f] to-[#b49a7c] bg-clip-text text-transparent">
+            <span className="block text-[#9a7b5a]">
               de travaux&nbsp;?
             </span>
           </h2>

@@ -110,14 +110,14 @@ export default function ServicesSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#ded8d0] bg-white/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8b7a6b] shadow-sm backdrop-blur-xl">
+            <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b7a6b]">
               <BadgeCheck className="h-3.5 w-3.5" />
               Formules à la carte
             </div>
 
             <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111111] md:text-6xl">
               Une aide concrète,
-              <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+              <span className="block text-[#9a7b5a]">
                 au bon moment.
               </span>
             </h2>

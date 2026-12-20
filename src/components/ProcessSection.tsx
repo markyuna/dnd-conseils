@@ -64,7 +64,7 @@ export default function ProcessSection() {
         <div className="absolute left-1/2 top-1/3 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-[#171412]/5 blur-3xl" />
       </div>
 
-      <div className="relative z-20 mx-auto max-w-6xl">
+      <div className="relative z-20 mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,14 +72,14 @@ export default function ProcessSection() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-14 max-w-4xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9a8065] shadow-[0_12px_35px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+          <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a8065]">
             <Sparkles className="h-4 w-4" />
             Méthode
           </div>
 
           <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] md:text-6xl">
             Un processus clair pour éviter
-            <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+            <span className="block text-[#9a7b5a]">
               les décisions précipitées.
             </span>
           </h2>

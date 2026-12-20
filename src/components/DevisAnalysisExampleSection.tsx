@@ -126,7 +126,7 @@ export default function DevisAnalysisExampleSection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#b49a7c]/25 bg-white/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8a6b4f] shadow-sm backdrop-blur">
+          <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a6b4f]">
             <FileSearch className="h-4 w-4" />
             Exemple concret
           </div>

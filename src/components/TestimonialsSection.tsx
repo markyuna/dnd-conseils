@@ -65,14 +65,14 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-14 max-w-4xl text-center"
         >
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#b49a7c]/25 bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8a6b4f] shadow-sm backdrop-blur">
+          <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a6b4f]">
             <Sparkles className="h-4 w-4" />
             Situations fréquentes
           </div>
 
           <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#111] md:text-6xl">
             Vous vous reconnaissez
-            <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+            <span className="block text-[#9a7b5a]">
               dans l’une de ces situations ?
             </span>
           </h2>
