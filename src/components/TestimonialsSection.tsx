@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -45,7 +46,28 @@ const situations = [
   },
 ];
 
+const CARD_GAP = 16;
+
 export default function TestimonialsSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeCard, setActiveCard] = useState(0);
+
+  const cardStep = () => {
+    const card = trackRef.current?.firstElementChild as HTMLElement | null;
+    return card ? card.offsetWidth + CARD_GAP : 0;
+  };
+
+  const handleTrackScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const step = cardStep();
+    if (!step) return;
+    const index = Math.round(event.currentTarget.scrollLeft / step);
+    setActiveCard(Math.min(Math.max(index, 0), situations.length - 1));
+  };
+
+  const goToCard = (index: number) => {
+    trackRef.current?.scrollTo({ left: index * cardStep(), behavior: "smooth" });
+  };
+
   return (
     <section
       id="situations-frequentes"
@@ -122,23 +144,28 @@ export default function TestimonialsSection() {
                 </p>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-3">
-                {situations.map((item, index) => {
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {/* Mobile : carrousel horizontal (swipe + snap). md+ : grille 3 colonnes. */}
+                <div
+                  ref={trackRef}
+                  onScroll={handleTrackScroll}
+                  role="group"
+                  aria-roledescription="carrousel"
+                  aria-label="Situations fréquentes"
+                  className="-mx-5 -mb-4 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-6 pt-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mb-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 md:pt-0 [&::-webkit-scrollbar]:hidden"
+                >
+                {situations.map((item) => {
                   const Icon = item.icon;
 
                   return (
-                    <motion.article
+                    <article
                       key={item.title}
-                      initial={{ opacity: 0, y: 28 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-80px" }}
-                      transition={{
-                        duration: 0.6,
-                        delay: index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      whileHover={{ y: -6 }}
-                      className="group relative flex min-h-[360px] flex-col overflow-hidden rounded-[1.5rem] border border-white/22 bg-white/58 p-5 shadow-panel backdrop-blur-2xl transition duration-500 hover:bg-white/72 sm:p-6"
+                      className="group relative flex min-h-[360px] w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-[1.5rem] border border-white/22 bg-white/58 p-5 shadow-panel backdrop-blur-2xl transition duration-500 hover:-translate-y-1.5 hover:bg-white/72 sm:w-[56%] sm:p-6 md:w-auto md:shrink"
                     >
                       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.38),rgba(255,255,255,0.08))]" />
                       <div className="pointer-events-none absolute right-[-90px] top-[-90px] h-[220px] w-[220px] rounded-full bg-[#b49a7c]/0 blur-3xl transition duration-500 group-hover:bg-[#b49a7c]/25" />
@@ -184,10 +211,31 @@ export default function TestimonialsSection() {
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
-                    </motion.article>
+                    </article>
                   );
                 })}
-              </div>
+                </div>
+
+                <div
+                  className="mt-4 flex items-center justify-center gap-2 md:hidden"
+                  aria-label="Choisir une situation"
+                >
+                  {situations.map((item, index) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => goToCard(index)}
+                      aria-label={`Afficher : ${item.title}`}
+                      aria-current={activeCard === index}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        activeCard === index
+                          ? "w-6 bg-white"
+                          : "w-2 bg-white/40"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </div>
         </motion.div>
