@@ -73,10 +73,10 @@ export default function HeroSection() {
               duration: 0.85,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mx-auto max-w-5xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] sm:text-5xl md:text-6xl lg:mx-0 lg:text-[4.35rem]"
+            className="mx-auto max-w-5xl font-serif text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-[#111] sm:text-5xl md:text-6xl lg:mx-0 lg:text-[4.2rem]"
           >
             Conseil travaux indépendant
-            <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+            <span className="block font-normal italic text-[#9a7b5a]">
               pour réussir votre rénovation.
             </span>
           </motion.h1>

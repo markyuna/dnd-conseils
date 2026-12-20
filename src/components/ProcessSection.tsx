@@ -77,9 +77,9 @@ export default function ProcessSection() {
             Méthode
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#111] md:text-6xl">
+          <h2 className="font-serif text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-[#111] md:text-6xl">
             Un processus clair pour éviter
-            <span className="block bg-gradient-to-r from-[#8f7358] via-[#b49a7c] to-[#5f4937] bg-clip-text text-transparent">
+            <span className="block font-normal italic text-[#9a7b5a]">
               les décisions précipitées.
             </span>
           </h2>
