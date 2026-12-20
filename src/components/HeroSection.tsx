@@ -144,7 +144,7 @@ export default function HeroSection() {
         >
           <div className="absolute -inset-10 rounded-[3.5rem] bg-[#b49a7c]/20 blur-3xl" />
 
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-4 shadow-[0_45px_120px_rgba(0,0,0,0.13)] backdrop-blur-2xl sm:rounded-[2.75rem] sm:p-5">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-4 shadow-panel backdrop-blur-2xl sm:rounded-[2rem] sm:p-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(180,154,124,0.26),transparent_38%),linear-gradient(135deg,rgba(255,255,255,0.7),transparent_36%)]" />
 
             <div className="relative">
@@ -186,7 +186,7 @@ export default function HeroSection() {
                     setSliderPosition((prev) => Math.min(prev + 6, 92));
                   }
                 }}
-                className="group relative h-[430px] cursor-ew-resize touch-pan-y overflow-hidden rounded-[1.7rem] bg-[#ddd2c8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.55)] outline-none ring-0 focus-visible:ring-2 focus-visible:ring-[#b49a7c]/45 sm:h-[500px] sm:rounded-[2.2rem] lg:h-[560px]"
+                className="group relative h-[430px] cursor-ew-resize touch-pan-y overflow-hidden rounded-[1.5rem] bg-[#ddd2c8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.55)] outline-none ring-0 focus-visible:ring-2 focus-visible:ring-[#b49a7c]/45 sm:h-[500px] sm:rounded-[2rem] lg:h-[560px]"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 1.015 }}

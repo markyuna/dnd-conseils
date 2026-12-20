@@ -232,7 +232,7 @@ export default function OffersSection() {
                   <div
                     key={feature}
                     className={[
-                      "flex gap-3 rounded-2xl border px-3 py-3 backdrop-blur-xl",
+                      "flex gap-3 rounded-2xl border px-3 py-3",
                       offer.highlight
                         ? "border-black/5 bg-black/[0.025]"
                         : "border-white/8 bg-white/[0.045]",

@@ -89,9 +89,9 @@ export default function TestimonialsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2.6rem] border border-white/70 bg-white/60 p-3 shadow-[0_34px_110px_rgba(0,0,0,0.14)] backdrop-blur-xl"
+          className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/60 p-3 shadow-panel backdrop-blur-xl"
         >
-          <div className="relative min-h-[760px] overflow-hidden rounded-[2.2rem] sm:min-h-[680px] lg:min-h-[620px]">
+          <div className="relative min-h-[760px] overflow-hidden rounded-[2rem] sm:min-h-[680px] lg:min-h-[620px]">
             <Image
               src="/include/dnd-conseiller-clients.webp"
               alt="Conseiller indépendant accompagnant des clients autour de plans de rénovation"
@@ -138,7 +138,7 @@ export default function TestimonialsSection() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       whileHover={{ y: -6 }}
-                      className="group relative flex min-h-[360px] flex-col overflow-hidden rounded-[1.7rem] border border-white/22 bg-white/58 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl transition duration-500 hover:bg-white/72 sm:p-6"
+                      className="group relative flex min-h-[360px] flex-col overflow-hidden rounded-[1.5rem] border border-white/22 bg-white/58 p-5 shadow-panel backdrop-blur-2xl transition duration-500 hover:bg-white/72 sm:p-6"
                     >
                       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.38),rgba(255,255,255,0.08))]" />
                       <div className="pointer-events-none absolute right-[-90px] top-[-90px] h-[220px] w-[220px] rounded-full bg-[#b49a7c]/0 blur-3xl transition duration-500 group-hover:bg-[#b49a7c]/25" />
@@ -164,7 +164,7 @@ export default function TestimonialsSection() {
                           {item.text}
                         </p>
 
-                        <div className="mt-5 rounded-2xl border border-[#b49a7c]/18 bg-[#f7f3ef]/50 p-3 backdrop-blur-xl">
+                        <div className="mt-5 rounded-2xl border border-[#b49a7c]/18 bg-[#f7f3ef]/50 p-3">
                           <div className="flex gap-3">
                             <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9a8065]" />
 

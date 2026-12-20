@@ -120,7 +120,7 @@ export default function ProcessSection() {
                     delay: index * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative overflow-hidden rounded-[1.8rem] border border-white/70 bg-white/76 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition duration-500 hover:-translate-y-1 hover:border-[#b49a7c]/55 hover:bg-white/86 hover:shadow-[0_34px_100px_rgba(0,0,0,0.16)] sm:p-7"
+                  className="group relative overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/76 p-6 shadow-panel backdrop-blur-2xl transition duration-500 hover:-translate-y-1 hover:border-[#b49a7c]/55 hover:bg-white/86 hover:shadow-panel sm:p-7"
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.55),rgba(180,154,124,0.12),rgba(255,255,255,0.25))]" />
                   <div className="pointer-events-none absolute right-[-90px] top-[-90px] h-[220px] w-[220px] rounded-full bg-[#b49a7c]/0 blur-3xl transition duration-500 group-hover:bg-[#b49a7c]/20" />
@@ -158,7 +158,7 @@ export default function ProcessSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ delay: 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-10 overflow-hidden rounded-[2rem] border border-white/70 bg-white/72 px-6 py-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.12)] backdrop-blur-2xl sm:px-8"
+          className="relative mt-10 overflow-hidden rounded-[2rem] border border-white/70 bg-white/72 px-6 py-8 text-center shadow-panel backdrop-blur-2xl sm:px-8"
         >
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.45),rgba(180,154,124,0.13),rgba(255,255,255,0.25))]" />
 

@@ -89,7 +89,7 @@ export default function ProblemSolutionSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.06, duration: 0.45 }}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm leading-6 text-white/72 backdrop-blur-xl"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm leading-6 text-white/72"
                 >
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-300" />
                   {item}

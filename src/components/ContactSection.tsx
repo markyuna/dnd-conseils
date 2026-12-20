@@ -81,7 +81,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, margin: "-80px" }}
-          className="relative grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/78 shadow-[0_30px_100px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:grid-cols-[0.9fr_1.1fr]"
+          className="relative grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/78 shadow-panel backdrop-blur-xl lg:grid-cols-[0.9fr_1.1fr]"
         >
           <div className="relative overflow-hidden bg-[#171412] p-7 text-white md:p-10 lg:p-12">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(180,154,124,0.28),transparent_36%)]" />
@@ -188,7 +188,7 @@ export default function ContactSection() {
               ))}
             </div>
 
-            <div className="relative mt-8 rounded-[1.6rem] border border-black/10 bg-[#171412] p-5 text-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+            <div className="relative mt-8 rounded-[1.5rem] border border-black/10 bg-[#171412] p-5 text-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
               <p className="text-sm text-white/55">
                 Pour un premier échange, contactez-nous directement :
               </p>
